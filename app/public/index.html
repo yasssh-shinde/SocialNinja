@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SocialNinja App</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17123A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2222%22 fill=%22%2317123A%22/%3E%3Crect x=%224%22 y=%2210%22 width=%2240%22 height=%2210%22 fill=%22%23FF4365%22/%3E%3Crect x=%229%22 y=%2225%22 width=%2230%22 height=%229%22 rx=%224.5%22 fill=%22%23FFE2CF%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- AUTH -->
+<section id="auth" class="auth hidden">
+  <div class="auth-card">
+    <div class="logo">Social<b>Ninja</b></div>
+    <h1 id="authTitle">Welcome back</h1>
+    <p class="muted" id="authSub">Log in to plan, write and check your posts.</p>
+    <form id="authForm">
+      <label class="nameRow hidden">Your name<input name="name" autocomplete="name" maxlength="100"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Password<input name="password" type="password" minlength="8" autocomplete="current-password" required></label>
+      <p class="err" id="authErr" role="alert"></p>
+      <button class="btn main wide" id="authBtn">Log in</button>
+    </form>
+    <p class="muted center"><span id="authSwitchText">New here?</span> <button class="link" id="authSwitch" type="button">Create an account</button></p>
+    <p class="muted center small"><a class="link" href="/">← Back to the website</a></p>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="shell" class="shell hidden">
+  <aside class="side">
+    <div class="logo">Social<b>Ninja</b></div>
+    <nav id="nav" aria-label="App">
+      <button data-v="dashboard">🏠 Dashboard</button>
+      <button data-v="compose">✍️ Create post</button>
+      <button data-v="calendar">📅 Calendar</button>
+      <button data-v="posts">🗂️ All posts</button>
+      <button data-v="planner">🧠 AI month planner</button>
+      <button data-v="inbox">💬 Inbox</button>
+      <button data-v="assistant">🤖 Ask SocialNinja</button>
+      <button data-v="brands">🏷️ Brands</button>
+      <button data-v="settings">⚙️ Settings</button>
+    </nav>
+    <div class="side-foot">
+      <div id="aiStatus" class="pill"></div>
+      <div class="muted small" id="who"></div>
+      <button class="link" id="logout" type="button">Log out</button>
+    </div>
+  </aside>
+
+  <main id="main" tabindex="-1">
+    <!-- DASHBOARD -->
+    <section data-view="dashboard">
+      <h1 id="hello">Hello</h1>
+      <div class="stats" id="stats"></div>
+      <div class="grid2">
+        <div class="card"><h2>Coming up</h2><div id="upcoming"></div></div>
+        <div class="card"><h2>Needs your attention</h2><div id="attention"></div></div>
+      </div>
+    </section>
+
+    <!-- COMPOSE -->
+    <section data-view="compose" class="grid2">
+      <div class="card">
+        <h2 id="composeTitle">Create post</h2>
+        <label>Brand<select id="cBrand" class="brandSelect"></select></label>
+        <span class="lbl" id="cPlatsLbl">Platforms</span>
+        <div class="chips" id="cPlats" role="group" aria-labelledby="cPlatsLbl"></div>
+        <div class="aibox">
+          <label>What is this post about?<input id="cTopic" placeholder="e.g. Ramadan offer on airport pickups"></label>
+          <div class="row">
+            <select id="cTone" aria-label="Tone"><option value="">Brand tone</option><option>friendly</option><option>professional</option><option>funny</option><option>inspiring</option><option>urgent</option></select>
+            <select id="cLang" aria-label="Language"><option value="">English</option><option>Hindi</option><option>Hinglish</option><option>Urdu</option><option>Arabic</option><option>Marathi</option></select>
+            <button class="btn ai" id="genCaption">✨ Write captions</button>
+          </div>
+          <div id="captionOpts"></div>
+        </div>
+        <label>Caption<textarea id="cText" rows="8" placeholder="Write or generate your caption…"></textarea></label>
+        <div class="counts" id="cCounts"></div>
+        <div class="row wrap">
+          <button class="btn ghost sm" id="genTags"># Suggest hashtags</button>
+          <button class="btn ghost sm" id="genScore">📈 Predict performance</button>
+          <button class="btn ghost sm" id="copyText">Copy</button>
+        </div>
+        <div id="tagOut" class="chips"></div>
+        <label>Image (optional)
+          <div class="row"><input id="cImgPrompt" placeholder="Describe the image to create"><button class="btn ghost sm" id="genImg">🎨 Create image</button></div>
+        </label>
+        <div id="imgOut"></div>
+        <label>When to post<input type="datetime-local" id="cWhen"></label>
+        <p class="err" id="cErr" role="alert"></p>
+        <div class="row wrap">
+          <button class="btn main" id="schedule">Schedule</button>
+          <button class="btn ghost" id="saveDraft">Save draft</button>
+          <button class="btn ghost hidden" id="cancelEdit">Cancel edit</button>
+        </div>
+      </div>
+      <div>
+        <div class="card"><h2>Preview</h2><div class="preview" id="preview"></div></div>
+        <div class="card hidden" id="scoreCard"></div>
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section data-view="calendar" class="card">
+      <div class="row between"><button class="btn ghost sm" id="calPrev" aria-label="Previous month">‹</button><h2 id="calTitle"></h2><button class="btn ghost sm" id="calToday">Today</button><button class="btn ghost sm" id="calNext" aria-label="Next month">›</button></div>
+      <p class="muted small">Click an empty day to plan a post for it.</p>
+      <div class="cal" id="cal"></div>
+    </section>
+
+    <!-- POSTS -->
+    <section data-view="posts" class="card">
+      <h2>All posts</h2>
+      <div class="row wrap">
+        <select id="fStatus" aria-label="Filter by status"><option value="">All statuses</option><option value="draft">Draft</option><option value="scheduled">Scheduled</option><option value="ready">Ready to publish</option><option value="published">Published</option></select>
+        <select id="fBrand" class="brandSelect" aria-label="Filter by brand"></select>
+        <input id="fSearch" type="search" placeholder="Search captions…" aria-label="Search captions">
+        <button class="btn ghost sm" id="exportCsv">Export CSV</button>
+      </div>
+      <div id="postList"></div>
+    </section>
+
+    <!-- PLANNER -->
+    <section data-view="planner" class="card narrow">
+      <h2>AI month planner</h2>
+      <p class="muted">Tell SocialNinja your goal and it writes a full schedule of ready-to-post captions as drafts. You check them and schedule.</p>
+      <label>Brand<select id="pBrand" class="brandSelect"></select></label>
+      <span class="lbl" id="pPlatsLbl">Platforms</span><div class="chips" id="pPlats" role="group" aria-labelledby="pPlatsLbl"></div>
+      <label>Goal<input id="pGoal" placeholder="e.g. more WhatsApp bookings for Umrah taxis"></label>
+      <div class="row">
+        <label>Start date<input type="date" id="pStart"></label>
+        <label>Weeks<select id="pWeeks"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+        <label>Posts / week<select id="pPer"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>7</option></select></label>
+      </div>
+      <p class="err" id="pErr" role="alert"></p>
+      <button class="btn ai" id="runPlan">🧠 Build my plan</button>
+      <div id="planOut"></div>
+    </section>
+
+    <!-- INBOX -->
+    <section data-view="inbox" class="grid2">
+      <div class="card">
+        <h2>Add a comment, DM or review</h2>
+        <p class="muted small">Paste messages from your accounts. SocialNinja reads the mood and writes a reply for you.</p>
+        <div class="row"><input id="iAuthor" placeholder="From (name)" aria-label="From (name)" maxlength="100"><select id="iPlat" aria-label="Platform"></select></div>
+        <label>Brand<select id="iBrand" class="brandSelect"></select></label>
+        <label>Message<textarea id="iText" rows="4"></textarea></label>
+        <p class="err" id="iErr" role="alert"></p>
+        <button class="btn main" id="iAdd">Add to inbox</button>
+      </div>
+      <div class="card">
+        <div class="row between"><h2>Inbox</h2><select id="iFilter" aria-label="Inbox filter"><option value="open">Open</option><option value="negative">Negative first</option><option value="all">All</option></select></div>
+        <div id="inboxList"></div>
+      </div>
+    </section>
+
+    <!-- ASSISTANT -->
+    <section data-view="assistant" class="card narrow chatwrap">
+      <h2>Ask SocialNinja</h2>
+      <div id="chatLog" class="chatlog" aria-live="polite"><div class="msg bot">Hi! Ask me anything — "What should I post this week?", "Rewrite this caption for LinkedIn", "Ideas for Diwali posts".</div></div>
+      <form id="chatForm" class="row"><input id="chatIn" placeholder="Type your question…" autocomplete="off" aria-label="Your question"><button class="btn main">Send</button></form>
+    </section>
+
+    <!-- BRANDS -->
+    <section data-view="brands" class="grid2">
+      <div class="card">
+        <h2 id="bTitle">Add a brand</h2>
+        <p class="muted small">The AI uses this to sound like the business.</p>
+        <form id="brandForm">
+          <label>Name<input name="name" required></label>
+          <label>Industry<input name="industry" placeholder="e.g. Taxi service for Umrah pilgrims"></label>
+          <label>Audience<input name="audience" placeholder="e.g. Indian families travelling to Makkah"></label>
+          <label>Tone of voice<input name="tone" placeholder="e.g. warm, respectful, simple"></label>
+          <label>Location<input name="location" placeholder="e.g. Jeddah, Makkah, Madinah"></label>
+          <div class="row"><button class="btn main">Save brand</button><button type="button" class="btn ghost hidden" id="bCancel">Cancel</button></div>
+        </form>
+      </div>
+      <div class="card"><h2>Your brands</h2><div id="brandList"></div></div>
+    </section>
+    <!-- SETTINGS -->
+    <section data-view="settings" class="grid2">
+      <div class="card">
+        <h2>Your profile</h2>
+        <form id="profileForm">
+          <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
+          <label>Email<input id="sEmail" disabled></label>
+          <button class="btn main">Save profile</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Change password</h2>
+        <form id="pwForm">
+          <label>Current password<input name="password" type="password" required autocomplete="current-password"></label>
+          <label>New password<input name="newPassword" type="password" required minlength="8" autocomplete="new-password"></label>
+          <p class="err" id="pwErr" role="alert"></p>
+          <button class="btn main">Change password</button>
+          <p class="muted small" style="margin-top:8px">Other devices are logged out when you change it.</p>
+        </form>
+      </div>
+      <div class="card">
+        <h2>AI models</h2>
+        <div id="aiInfo" class="small"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="/app/app.js" type="module"></script>
+</body>
+</html>

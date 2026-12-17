@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="A profile card with a speech bubble">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B5BFF"/><stop offset="1" stop-color="#12C99B"/></linearGradient>
+<filter id="sh" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="10" dy="12" stdDeviation="0" flood-color="#17123A" flood-opacity=".9"/></filter></defs>
+<rect width="1200" height="750" fill="url(#bg)"/>
+<circle cx="1080" cy="110" r="190" fill="#fff" opacity=".08"/><circle cx="120" cy="680" r="230" fill="#fff" opacity=".07"/>
+
+<g filter="url(#sh)"><rect x="340" y="150" width="520" height="460" rx="34" fill="#fff" stroke="#17123A" stroke-width="6"/></g>
+<rect x="340" y="150" width="520" height="120" rx="34" fill="#FFC53D"/><rect x="340" y="236" width="520" height="34" fill="#FFC53D"/>
+<line x1="340" y1="270" x2="860" y2="270" stroke="#17123A" stroke-width="6"/>
+<g transform="translate(450 270)"><circle r="70" fill="#FFD9C2" stroke="#17123A" stroke-width="6"/><path d="M-70 0a70 70 0 0 1 140 0c-20-30-60-45-70-30-20-25-60-10-70 30Z" fill="#17123A"/><circle cx="-22" cy="12" r="6" fill="#17123A"/><circle cx="22" cy="12" r="6" fill="#17123A"/><path d="M-18 36q18 14 36 0" stroke="#17123A" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<rect x="390" y="370" width="240" height="24" rx="12" fill="#17123A"/><rect x="390" y="410" width="160" height="16" rx="8" fill="#D9D5EE"/>
+<rect x="390" y="460" width="420" height="14" rx="7" fill="#E9E6F7"/><rect x="390" y="486" width="380" height="14" rx="7" fill="#E9E6F7"/><rect x="390" y="512" width="300" height="14" rx="7" fill="#E9E6F7"/>
+<rect x="390" y="550" width="120" height="36" rx="18" fill="#3B5BFF"/><rect x="525" y="550" width="120" height="36" rx="18" fill="#fff" stroke="#17123A" stroke-width="4"/>
+<g transform="translate(960 230)"><rect x="-120" y="-70" width="240" height="140" rx="34" fill="#fff" stroke="#17123A" stroke-width="6"/><path d="M-60 70-90 120-10 70" fill="#fff" stroke="#17123A" stroke-width="6" stroke-linejoin="round"/><rect x="-80" y="-30" width="160" height="16" rx="8" fill="#17123A"/><rect x="-80" y="0" width="110" height="16" rx="8" fill="#D9D5EE"/></g>
+<g transform="translate(190 300) rotate(-40) scale(1.2)"><path d="M0 0C30-60 100-70 130-60 120-20 70 30 0 0Z" fill="#12C99B" stroke="#17123A" stroke-width="5"/><path d="M8-4C50-30 90-45 120-55" stroke="#17123A" stroke-width="4" fill="none"/></g><path transform="translate(230 540) scale(1.2)" d="M0-30 9-9 31-8 13 6 20 28 0 15-20 28-13 6-31-8-9-9Z" fill="#FFC53D" stroke="#17123A" stroke-width="4" stroke-linejoin="round"/><g transform="translate(880 590) scale(1.3)"><circle r="30" fill="#FF4365" stroke="#17123A" stroke-width="5"/><path d="M-13 1 -3 11 14-10" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+</svg>

@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · SocialNinja</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17123A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2222%22 fill=%22%2317123A%22/%3E%3Crect x=%224%22 y=%2210%22 width=%2240%22 height=%2210%22 fill=%22%23FF4365%22/%3E%3Crect x=%229%22 y=%2225%22 width=%2230%22 height=%229%22 rx=%224.5%22 fill=%22%23FFE2CF%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+body{background:#F4F3FB}
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100svh}
+/* sidebar */
+.sb{background:var(--ink);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100svh;overflow-y:auto}
+.sb .logo{color:#fff;padding:4px 8px 14px}
+.brand-sw{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:14px;background:rgba(255,255,255,.08);color:#fff;text-align:left;margin-bottom:12px}
+.brand-sw i{width:34px;height:34px;border-radius:11px;overflow:hidden;flex:none}
+.brand-sw small{display:block;color:#BDB8E0;font-size:12px}
+.brand-sw b{font-size:14.5px}
+.brand-sw svg{margin-left:auto;opacity:.6}
+.sb nav{display:grid;gap:2px}
+.sb nav button{display:flex;align-items:center;gap:12px;padding:10px 10px;border-radius:12px;color:#D9D6F0;font-weight:500;font-size:15px;text-align:left;width:100%;transition:background .2s,color .2s}
+.sb nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.sb nav button[aria-current="page"]{background:#fff;color:var(--ink);font-weight:700}
+.sb nav button .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
+.sb nav button .ic svg{width:17px;height:17px}
+.sb .badge-n{margin-left:auto;background:var(--red);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
+.sb .sep{height:1px;background:rgba(255,255,255,.1);margin:10px 6px}
+.sb .me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:rgba(255,255,255,.06)}
+.sb .me .av{width:36px;height:36px;border-radius:50%;background:conic-gradient(var(--red),var(--yellow),var(--jade),var(--blue),var(--red));display:grid;place-items:center}
+.sb .me .av span{width:30px;height:30px;border-radius:50%;background:var(--ink);display:grid;place-items:center;font-weight:700;font-size:13px}
+.sb .me b{font-size:14px;display:block}.sb .me small{font-size:12px;color:#BDB8E0}
+.sb .me a{margin-left:auto;color:#BDB8E0;padding:6px;border-radius:8px}
+.sb .me a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.plan-card{background:linear-gradient(135deg,var(--grape),var(--blue));border-radius:16px;padding:14px;margin:10px 0 8px;font-size:13.5px}
+.plan-card b{display:block;font-size:15px}
+.plan-card .bar{height:7px;background:rgba(255,255,255,.25);border-radius:7px;margin:10px 0 8px;overflow:hidden}
+.plan-card .bar i{display:block;height:100%;width:70%;background:var(--yellow);border-radius:7px}
+.plan-card a{color:#fff;font-weight:700}
+
+/* main */
+.main{min-width:0;padding:22px clamp(16px,2.6vw,36px) 60px}
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.topbar h1{font-size:clamp(24px,2.4vw,32px);font-weight:800}
+.topbar .date{color:var(--ink-2);font-size:14.5px}
+.topbar .grow{flex:1}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px 12px;min-width:220px}
+.search input{border:0;outline:0;font:inherit;font-size:14.5px;width:100%;background:none}
+.search:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px rgba(59,91,255,.12)}
+.icon-btn{width:44px;height:44px;border-radius:14px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;position:relative}
+.icon-btn:hover{border-color:var(--ink)}
+.icon-btn .dot{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid #fff}
+.menu-tg{display:none}
+.btn-sm{padding:11px 18px;font-size:15px}
+
+.view{display:none;animation:fade .35s ease}
+.view.on{display:block}
+.grid{display:grid;gap:18px}
+.g-4{grid-template-columns:repeat(4,1fr)}
+.g-main{grid-template-columns:1.7fr 1fr}
+.panel-c{background:#fff;border-radius:22px;padding:20px;border:1.5px solid var(--line);min-width:0}
+.panel-c h2{font:700 17px var(--display);letter-spacing:-.01em;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.panel-c h2 .act{margin-left:auto;font:600 13.5px var(--body);color:var(--blue);background:none;border:0;cursor:pointer}
+.panel-c h2 .act:hover{text-decoration:underline}
+
+/* onboarding */
+.welcome{display:grid;grid-template-columns:1.1fr 1.4fr;gap:24px;align-items:center;background:var(--ink);color:#fff;border-radius:24px;padding:26px 28px;margin-bottom:18px;position:relative;overflow:hidden}
+.welcome h2{font:800 28px var(--display);letter-spacing:-.02em;margin-bottom:6px}
+.welcome p{color:#CFCBEA}
+.welcome .steps-l{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative;z-index:1}
+.welcome .st{background:rgba(255,255,255,.08);border-radius:16px;padding:14px;font-size:14px;display:flex;flex-direction:column;gap:6px;text-align:left;color:#fff;transition:background .2s}
+.welcome .st:hover{background:rgba(255,255,255,.14)}
+.welcome .st b{font-size:15px}
+.welcome .st .tick{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.4);display:grid;place-items:center}
+.welcome .st.done .tick{background:var(--jade);border-color:var(--jade)}
+.welcome .x-close{position:absolute;top:12px;right:12px;color:#BDB8E0;width:34px;height:34px;border-radius:10px;z-index:2}
+.welcome .x-close:hover{background:rgba(255,255,255,.1);color:#fff}
+
+/* kpis */
+.kpi-c{border-radius:22px;padding:18px 20px;position:relative;overflow:hidden;border:2px solid var(--ink)}
+.kpi-c small{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.kpi-c strong{display:block;font:800 34px var(--display);letter-spacing:-.03em;margin:4px 0 2px}
+.kpi-c em{font-style:normal;font-size:13px;font-weight:700}
+.kpi-c em.is-up{color:#0B8A69}.kpi-c em.is-down{color:#C8143B}
+.kpi-c svg.sp{position:absolute;right:14px;bottom:14px;width:90px;height:36px}
+
+/* chart */
+.chart-wrap{position:relative}
+.chart-tabs{display:flex;gap:6px;margin-left:auto}
+.chart-tabs button{font:600 13px var(--body);padding:6px 11px;border-radius:999px;color:var(--ink-2)}
+.chart-tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:12px;padding:8px 11px;font-size:12.5px;font-weight:600;transform:translate(-50%,-115%);opacity:0;transition:opacity .15s;white-space:nowrap}
+.tip.show{opacity:1}
+.legend-r{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--ink-2);margin-top:8px}
+.legend-r i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+
+/* donut */
+.donut-wrap{display:flex;align-items:center;gap:18px}
+.donut-wrap svg{flex:none}
+.dl{display:grid;gap:8px;font-size:14px;flex:1}
+.dl div{display:flex;align-items:center;gap:8px}
+.dl i{width:11px;height:11px;border-radius:4px}
+.dl b{margin-left:auto;font-family:var(--display)}
+
+/* lists */
+.up-list{display:grid;gap:8px}
+.up{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:10px;border-radius:16px;transition:background .2s}
+.up:hover{background:var(--soft)}
+.up .th{width:52px;height:52px;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(23,18,58,.06)}
+.art-i svg,.th svg,.pp i svg,.best .img svg,.brand-sw i svg{width:100%;height:100%;display:block}
+.up b{font-size:14.5px;display:block}
+.up small{font-size:12.5px;color:var(--ink-2)}
+.up .when{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.pdots{display:inline-flex;gap:4px;vertical-align:middle;margin-left:4px}
+.pl{width:16px;height:16px;border-radius:5px;display:inline-grid;place-items:center;flex:none;vertical-align:middle}
+.pl svg{width:11px;height:11px}
+.best{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+.best .img{aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#DCEBF7}
+.best ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.best li{background:var(--soft);border-radius:12px;padding:8px 10px;font-size:12.5px;color:var(--ink-2)}
+.best li b{display:block;font:800 18px var(--display);color:var(--ink)}
+
+/* planner */
+.cal-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.cal-head h2{margin:0}
+.cal-head .nav-b{width:38px;height:38px;border-radius:12px;border:1.5px solid var(--line);display:grid;place-items:center;background:#fff}
+.cal-head .nav-b:hover{border-color:var(--ink)}
+.cal-filter{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.cal-filter button{display:flex;align-items:center;gap:6px;font:600 13px var(--body);padding:6px 11px;border-radius:999px;border:1.5px solid var(--line);background:#fff}
+.cal-filter button[aria-pressed="false"]{opacity:.45}
+.cal-filter i{width:10px;height:10px;border-radius:3px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dow{font-size:12px;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em;padding:4px 6px}
+.cell{min-height:112px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:7px;display:flex;flex-direction:column;gap:4px;text-align:left;transition:border-color .2s,transform .2s;cursor:pointer;position:relative}
+.cell:hover{border-color:var(--ink)}
+.cell:hover .add{opacity:1}
+.cell.out{background:transparent;border-style:dashed;cursor:default;opacity:.5}
+.cell.today{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.cell .d{font-size:13px;font-weight:700}
+.cell.today .d{background:var(--red);color:#fff;border-radius:8px;padding:0 7px;align-self:flex-start}
+.cell .add{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;opacity:0;transition:opacity .2s}
+.ev{font-size:11.5px;font-weight:600;color:#fff;border-radius:8px;padding:4px 6px;line-height:1.2;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ev.new{animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+
+/* inbox */
+.inbox{display:grid;grid-template-columns:340px 1fr;background:#fff;border-radius:22px;border:1.5px solid var(--line);overflow:hidden;min-height:560px}
+.ib-list{border-right:1.5px solid var(--line);display:flex;flex-direction:column}
+.ib-tabs{display:flex;gap:6px;padding:12px;border-bottom:1.5px solid var(--line);flex-wrap:wrap}
+.ib-tabs button{font:600 13px var(--body);padding:6px 11px;border-radius:999px;color:var(--ink-2)}
+.ib-tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.thread{display:grid;grid-template-columns:40px 1fr auto;gap:10px;padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);width:100%;transition:background .2s}
+.thread:hover{background:#FBFAFF}
+.thread[aria-current="true"]{background:var(--soft);box-shadow:inset 4px 0 0 var(--red)}
+.thread .ava{width:40px;height:40px}
+.thread b{font-size:14px;display:block}
+.thread p{font-size:13px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.thread time{font-size:12px;color:var(--ink-2)}
+.thread.unread b::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-left:6px;vertical-align:1px}
+.conv{display:flex;flex-direction:column;min-width:0}
+.conv-h{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1.5px solid var(--line)}
+.conv-h b{display:block}.conv-h small{color:var(--ink-2);font-size:13px}
+.conv-h .tag{margin-left:auto}
+.msgs{flex:1;padding:18px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;background:linear-gradient(#fff,#FBFAFF)}
+.b{max-width:70%;padding:10px 14px;border-radius:18px 18px 18px 5px;background:var(--soft);font-size:14.5px}
+.b.me{margin-left:auto;background:var(--ink);color:#fff;border-radius:18px 18px 5px 18px}
+.b.me.new{animation:pop .35s ease}
+.b small{display:block;font-size:11.5px;opacity:.65;margin-top:3px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 10px}
+.quick button{font:600 12.5px var(--body);padding:6px 11px;border-radius:999px;background:#FFF1C7;color:#8A5A00}
+.quick button:hover{background:#FFE59A}
+.reply{display:flex;gap:10px;padding:14px 18px;border-top:1.5px solid var(--line)}
+.reply input{flex:1}
+
+/* results */
+.hbars{display:grid;gap:12px}
+.hb{display:grid;grid-template-columns:110px 1fr 70px;gap:12px;align-items:center;font-size:14px;font-weight:600}
+.hb .t{height:22px;background:var(--soft);border-radius:999px;overflow:hidden}
+.hb .t i{display:block;height:100%;border-radius:999px;width:0;transition:width 1s cubic-bezier(.2,1,.3,1)}
+.hb b{text-align:right;font-family:var(--display)}
+table.tp{width:100%;border-collapse:collapse;font-size:14px}
+.tp th{text-align:left;font-size:12.5px;color:var(--ink-2);font-weight:600;padding:8px;border-bottom:1.5px solid var(--line)}
+.tp td{padding:10px 8px;border-bottom:1px solid var(--line)}
+.tp td:not(:first-child),.tp th:not(:first-child){text-align:right}
+.tp .pp{display:flex;align-items:center;gap:10px}
+.tp .pp i{width:34px;height:34px;border-radius:10px;flex:none;overflow:hidden}
+.heat{display:grid;grid-template-columns:40px repeat(7,1fr);gap:4px;font-size:11.5px;color:var(--ink-2);font-weight:600}
+.heat span{display:grid;place-items:center}
+.heat i{aspect-ratio:1.6;border-radius:6px}
+
+/* empty state */
+.empty{background:#fff;border:2px dashed #CFCAEB;border-radius:26px;padding:60px 24px;text-align:center}
+.empty .art{width:96px;height:96px;border-radius:28px;margin:0 auto 20px;display:grid;place-items:center}
+.empty h2{font:800 28px var(--display);margin-bottom:8px}
+.empty p{color:var(--ink-2);max-width:44ch;margin:0 auto 22px}
+
+/* composer modal */
+.scrim{position:fixed;inset:0;background:rgba(23,18,58,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:20px;z-index:80}
+.scrim.open{display:flex;animation:fade .25s ease}
+.modal{background:#fff;border-radius:28px;width:min(940px,100%);max-height:calc(100svh - 40px);overflow:auto;display:grid;grid-template-columns:1.2fr 1fr;border:2px solid var(--ink);box-shadow:12px 12px 0 var(--jade)}
+.m-form{padding:26px}
+.ai-top{background:#F3ECFF;color:#5B21D6;border-color:#5B21D6}
+@media (max-width:640px){.ai-top{display:none}}
+.m-form h2{font:800 26px var(--display);margin-bottom:16px;display:flex;align-items:center}
+.m-form h2 button{margin-left:auto;width:38px;height:38px;border-radius:12px;font-size:22px;line-height:1}
+.m-form h2 button:hover{background:var(--soft)}
+.chans{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chans label{cursor:pointer}
+.chans input{position:absolute;opacity:0;pointer-events:none}
+.chans label>span{display:flex;align-items:center;gap:7px;padding:7px 12px 7px 7px;border-radius:999px;border:2px solid var(--line);font-weight:600;font-size:13.5px;transition:all .2s;opacity:.72;background:#fff}
+.chans label>span:hover{opacity:1;border-color:#BDB6E0}
+.chans .pl{width:24px;height:24px;border-radius:8px}
+.chans .pl svg{width:15px;height:15px}
+.m-mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);border-radius:16px;padding:5px;margin-bottom:16px}
+.m-mode button{padding:10px 12px;border-radius:12px;font:700 14px var(--body);color:var(--ink-2);transition:background .2s,color .2s}
+.m-mode button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 0 var(--ink),0 0 0 1.5px var(--ink)}
+.m-mode #mode-ai[aria-selected="true"]{background:linear-gradient(135deg,#8A4DFF,#3B5BFF);color:#fff;box-shadow:0 2px 0 var(--ink),0 0 0 1.5px var(--ink)}
+.ai-pane{background:linear-gradient(160deg,#F6F0FF,#EEF2FF);border:1.5px solid #DCD0FA;border-radius:18px;padding:14px 14px 6px;margin-bottom:16px}
+.ai-pane .field{margin-bottom:12px}
+.ai-opts{display:flex;gap:14px;flex-wrap:wrap;margin:-2px 0 12px;font-size:13.5px}
+.ai-opts .check{margin:0}
+.ai-go{background:linear-gradient(135deg,#8A4DFF,#3B5BFF)!important;border-color:var(--ink)}
+.ai-out{display:grid;gap:10px;margin:12px 0 8px}
+.ai-v{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px;animation:fade .35s ease both}
+.ai-v header{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12.5px;color:var(--ink-2);font-weight:700}
+.ai-v header .sc{margin-left:auto;min-width:34px;text-align:center;border-radius:9px;padding:3px 6px;color:var(--ink);font:800 13px var(--display)}
+.ai-v p{font-size:13.5px;white-space:pre-wrap;line-height:1.45}
+.ai-v footer{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.ai-v footer small{font-size:12px;color:var(--ink-2)}
+.ai-v footer .btn{padding:7px 12px;font-size:13px}
+.ai-v .warn{color:#C8143B}
+.ai-skel{height:92px;border-radius:14px;background:linear-gradient(90deg,#F1EDFB 25%,#E6DEFA 50%,#F1EDFB 75%);background-size:200% 100%;animation:shim 1s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+.ai-more{font:700 13px var(--body);color:var(--blue);padding:4px 0}
+.phone .ph i{overflow:hidden}
+.phone .ph i svg{width:100%;height:100%;display:block}
+.phone .ph .ph-ch{margin-left:auto;display:flex;gap:4px}
+.phone .pimg.has-art{background:none;position:relative}
+.phone .pimg.has-art svg{width:100%;height:100%;display:block}
+.phone .pimg .ai-badge{position:absolute;left:10px;bottom:10px;background:rgba(23,18,58,.8);color:#fff;font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:999px}
+.chans input:checked + span{filter:none;opacity:1;border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.chans input:focus-visible + span{outline:3px solid var(--blue);outline-offset:2px}
+.cap-tools{display:flex;justify-content:space-between;align-items:center;margin-top:-6px;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.cap-tools button{font:600 13px var(--body);padding:7px 12px;border-radius:999px;background:var(--grape-t,#EEE3FF);color:#5B21D6}
+.cap-tools button:hover{background:#E1D0FF}
+.count{font-size:13px;font-weight:600;color:var(--ink-2)}
+.count.over{color:#C8143B}
+.m-prev{background:var(--soft);padding:26px;display:flex;flex-direction:column;gap:12px;border-left:1.5px solid var(--line)}
+.m-prev h3{font:700 15px var(--body);color:var(--ink-2)}
+.phone{background:#fff;border-radius:22px;border:1.5px solid var(--line);overflow:hidden;box-shadow:0 20px 40px -24px rgba(23,18,58,.4)}
+.phone .ph{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:13px;font-weight:700}
+.phone .ph i{width:28px;height:28px;border-radius:50%;background:var(--red)}
+.phone .pimg{aspect-ratio:1;background:#F1EFFA;display:grid;place-items:center;color:var(--ink-2);font-weight:600;font-size:14px;border-block:1.5px dashed #DCD7F0}
+.phone .pcap{padding:12px;font-size:13.5px;white-space:pre-wrap;word-break:break-word;min-height:60px}
+.phone .pcap b{margin-right:4px}
+.drop{border:2px dashed #CFCAEB;border-radius:16px;padding:16px;text-align:center;font-size:14px;color:var(--ink-2);margin-bottom:16px;cursor:pointer;background:#FBFAFF;width:100%}
+.drop:hover{border-color:var(--ink)}
+.m-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}
+
+/* toast */
+.dtoast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:16px;font-weight:600;display:flex;gap:10px;align-items:center;opacity:0;transition:all .3s;z-index:90;box-shadow:5px 5px 0 var(--jade)}
+.dtoast.show{opacity:1;transform:translate(-50%,0)}
+.dtoast span{width:24px;height:24px;border-radius:50%;background:var(--jade);display:grid;place-items:center}
+
+
+/* connections */
+.conn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.cc{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.cc header{display:flex;align-items:center;gap:10px}
+.cc header b{font:700 17px var(--display)}
+.cc p{font-size:13.5px;color:var(--ink-2);flex:1}
+.cc .state{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--ink-2);margin-left:auto}
+.cc.on{box-shadow:5px 5px 0 var(--c)}
+.cc.on .state{background:#DDF8EF;color:#0B7A5C}
+.cc .btn{justify-content:center;padding:10px 14px;font-size:14px}
+.perm{display:grid;gap:4px}
+.perm label{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;font-size:14.5px;cursor:pointer}
+.perm label:hover{background:var(--soft)}
+.perm label small{display:block;color:var(--ink-2);font-size:12.5px}
+.sw{position:relative;width:44px;height:26px;flex:none;margin-left:auto}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw span{position:absolute;inset:0;border-radius:999px;background:#D6D2EC;transition:background .2s}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw input:checked + span{background:var(--jade)}
+.sw input:checked + span::after{transform:translateX(18px)}
+.sw input:focus-visible + span{outline:3px solid var(--blue);outline-offset:2px}
+.log{display:grid;gap:8px}
+.log div{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;font-size:13.5px;padding:8px;border-radius:12px}
+.log div:nth-child(odd){background:var(--soft)}
+.log time{font-size:12px;color:var(--ink-2)}
+.wa-sim{max-width:100%;border-width:8px;border-radius:34px;box-shadow:8px 8px 0 #25D366}
+.wa-sim .wa-body{min-height:340px;max-height:380px;overflow-y:auto}
+.wa-sim .wa{animation-delay:0s}
+.wa-form{display:flex;gap:8px;padding:8px;background:#F0F2F5}
+.wa-form input{flex:1;border:0;border-radius:999px;padding:10px 14px;font:inherit;font-size:14px;background:#fff}
+.wa-form input:focus{outline:2px solid #25D366}
+.wa-form button{width:42px;height:42px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;flex:none}
+.wa-hints{display:flex;gap:6px;flex-wrap:wrap;padding:0 8px 8px;background:#F0F2F5}
+.wa-hints button{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#fff;color:#075E54}
+.g-conn{grid-template-columns:1.3fr 1fr}
+@media (max-width:1180px){.conn-grid{grid-template-columns:1fr 1fr}.g-conn{grid-template-columns:1fr}}
+@media (max-width:560px){.conn-grid{grid-template-columns:1fr}}
+
+/* predictions view */
+.g-pred{grid-template-columns:1.1fr 1fr}
+.pred-panel .gauge{width:100%;max-width:240px;margin:0 auto;display:block}
+.m-score{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px}
+.m-score .num{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font:800 22px var(--display);color:var(--ink)}
+.m-score b{font-size:13.5px;display:block}.m-score small{font-size:12.5px;color:var(--ink-2);display:block;line-height:1.35}
+.sugg{display:grid;gap:10px}
+.sg{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:10px;border-radius:16px;border:1.5px solid var(--line)}
+.sg .th{width:52px;height:52px;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(23,18,58,.06)}
+.sg b{font-size:14.5px;display:block}.sg small{font-size:12.5px;color:var(--ink-2)}
+.sg .btn{padding:8px 12px;font-size:13px}
+.sg.added{background:#F1FCF8;border-color:#BFEBDD}
+.idea-form{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.idea-form .input{flex:1;min-width:180px;padding:10px 14px;font-size:15px}
+.idea-list{list-style:none;display:grid;gap:8px}
+.idea-list li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--soft);font-size:14px;animation:fade .35s ease both}
+.idea-list .fmt{font-size:11.5px;font-weight:700;color:#fff;border-radius:999px;padding:3px 9px;flex:none}
+.idea-list button{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--blue);white-space:nowrap}
+.idea-list button:disabled{color:#0B8A69}
+@media (max-width:1180px){.g-pred{grid-template-columns:1fr}}
+@media (max-width:1180px){.g-4{grid-template-columns:1fr 1fr}.g-main{grid-template-columns:1fr}.welcome{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .sb{position:fixed;left:0;top:0;bottom:0;width:270px;z-index:70;transform:translateX(-100%);transition:transform .3s}
+  .sb.open{transform:none;box-shadow:20px 0 60px rgba(0,0,0,.3)}
+  .menu-tg{display:grid}
+  .inbox{grid-template-columns:1fr}
+  .conv{display:none}.inbox.show-conv .conv{display:flex}.inbox.show-conv .ib-list{display:none}
+  .modal{grid-template-columns:1fr}.m-prev{border-left:0;border-top:1.5px solid var(--line)}
+  .search{display:none}
+  .cell{min-height:80px}.ev{font-size:10px;padding:3px 4px}
+}
+@media (max-width:560px){
+  .g-4{grid-template-columns:1fr}
+  .welcome .steps-l{grid-template-columns:1fr}
+  .cal{gap:3px}.cell{min-height:64px;padding:4px}.ev{height:8px;padding:0;font-size:0}
+  .best{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 48 48">
+      <path d="M38 12c5-2 8-1 9 1-3 0-5 1-7 3M39 15c4 1 6 3 6 6-2-2-4-3-7-3" fill="none" stroke="#FF4365" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="22" cy="24" r="20" fill="#17123A" stroke="#fff" stroke-width="1.5"/>
+      <clipPath id="mk"><circle cx="22" cy="24" r="20"/></clipPath>
+      <g clip-path="url(#mk)"><rect x="0" y="9" width="44" height="3.2" fill="#FF4365"/><rect x="0" y="12.2" width="44" height="3.2" fill="#FFC53D"/><rect x="0" y="15.4" width="44" height="3.2" fill="#12C99B"/><rect x="0" y="18.6" width="44" height="3.2" fill="#3B5BFF"/></g>
+      <rect x="8" y="24.5" width="28" height="9" rx="4.5" fill="#FFE2CF"/>
+      <path d="M13 29.4c1.6-1.6 4-1.6 5.6 0M25.4 29.4c1.6-1.6 4-1.6 5.6 0" fill="none" stroke="#17123A" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="shell">
+  <aside class="sb" id="sb" aria-label="Main menu">
+    <a class="logo" href="index.html" aria-label="SocialNinja website"><svg aria-hidden="true"><use href="#mark"/></svg><span>social</span><b>ninja</b></a>
+    <button class="brand-sw" type="button" id="brand-sw" aria-label="Switch brand. Current brand: MarketBeam"><i data-art="beam"></i><span><small>Brand</small><b id="brand-name">MarketBeam</b></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></svg></button>
+    <nav id="side-nav">
+      <button type="button" data-view="home" aria-current="page"><span class="ic" style="background:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg></span>Home</button>
+      <button type="button" data-view="planner"><span class="ic" style="background:var(--yellow)"><svg viewBox="0 0 24 24" fill="none" stroke="#17123A" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Planner</button>
+      <button type="button" data-view="inbox"><span class="ic" style="background:var(--jade)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.8 7L4 20l1-4.6A8 8 0 1121 12z"/></svg></span>Inbox<span class="badge-n" id="inbox-count">4</span></button>
+      <button type="button" data-view="results"><span class="ic" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Results</button>
+      <button type="button" data-view="predict"><span class="ic" style="background:linear-gradient(135deg,#FFC53D,#FF4365)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>Predictions<span class="badge-n" style="background:var(--yellow);color:var(--ink)">New</span></button>
+      <button type="button" data-view="competitors"><span class="ic" style="background:var(--grape)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg></span>Competitors</button>
+      <button type="button" data-view="reports"><span class="ic" style="background:#FF8A3D"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 3h9l4 4v14H6zM9 13h6M9 17h4"/></svg></span>Reports</button>
+      <button type="button" data-view="bio"><span class="ic" style="background:#E1306C"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></span>Link in bio</button>
+      <button type="button" data-view="connect"><span class="ic" style="background:linear-gradient(135deg,#10A37F,#9B72CB)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg></span>AI and WhatsApp</button>
+    </nav>
+    <div class="plan-card"><b>Green belt trial</b>10 days left · 7 of 10 accounts<div class="bar"><i></i></div><a href="pricing.html">See plans →</a></div>
+    <div class="me"><div class="av"><span id="me-initial">P</span></div><div><b id="me-name">Pushpa Ithal</b><small>Founder &amp; CEO</small></div><a href="login.html" aria-label="Log out" title="Log out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></a></div>
+  </aside>
+
+  <div class="main" id="main">
+    <div class="topbar">
+      <button class="icon-btn menu-tg" type="button" id="menu-tg" aria-label="Open menu" aria-controls="sb" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div><h1 id="greet">Good evening, Pushpa 👋</h1><div class="date" id="today-label"></div></div>
+      <div class="grow"></div>
+      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#55507A" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="skip">Search</span><input type="search" placeholder="Search posts and messages"></label>
+      <button class="icon-btn" type="button" aria-label="Notifications, 3 new"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="dot"></span></button>
+      <button class="btn btn-ghost btn-sm ai-top" type="button" data-compose="ai">✨ Create with AI</button>
+      <button class="btn btn-main btn-sm" type="button" data-compose>+ Create post</button>
+    </div>
+
+    <!-- HOME -->
+    <section class="view on" id="v-home" aria-labelledby="greet" style="padding:0">
+      <div class="welcome" id="welcome" hidden>
+        <button class="x-close" type="button" aria-label="Hide getting started" id="welcome-x">✕</button>
+        <div><h2>Welcome to SocialNinja!</h2><p>Three quick steps and your first week is sorted.</p></div>
+        <div class="steps-l">
+          <button class="st done" type="button" data-view="home"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Connect accounts</b>LinkedIn, X and YouTube connected</button>
+          <button class="st" type="button" data-compose id="step-post"><span class="tick"></span><b>Schedule your first post</b>Takes about a minute</button>
+          <button class="st" type="button" data-view="inbox"><span class="tick"></span><b>Reply to a message</b>4 people are waiting</button>
+        </div>
+      </div>
+
+      <div class="grid g-4" style="margin-bottom:18px">
+        <div class="kpi-c" style="background:#FFE3E9"><small>People reached</small><strong data-n="48200" data-fmt="k">0</strong><em class="is-up">▲ 18% vs last month</em><svg class="sp" viewBox="0 0 90 36" aria-hidden="true"><path d="M2 30 L15 26 L28 28 L41 18 L54 20 L67 10 L88 4" fill="none" stroke="#FF4365" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="kpi-c" style="background:#D5F7EC"><small>New followers</small><strong data-n="1204" data-prefix="+">0</strong><em class="is-up">▲ 32%</em><svg class="sp" viewBox="0 0 90 36" aria-hidden="true"><path d="M2 32 L15 28 L28 24 L41 25 L54 16 L67 12 L88 6" fill="none" stroke="#12C99B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="kpi-c" style="background:#FFF1C7"><small>Engagement rate</small><strong data-n="6.4" data-suffix="%" data-dec="1">0</strong><em class="is-up">▲ 1.1 points</em><svg class="sp" viewBox="0 0 90 36" aria-hidden="true"><path d="M2 24 L15 26 L28 20 L41 22 L54 14 L67 16 L88 10" fill="none" stroke="#E0A800" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="kpi-c" style="background:#E2E7FF"><small>Demo requests from social</small><strong data-n="86">0</strong><em class="is-up">▲ 21%</em><svg class="sp" viewBox="0 0 90 36" aria-hidden="true"><path d="M2 28 L15 26 L28 22 L41 24 L54 16 L67 14 L88 8" fill="none" stroke="#3B5BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+
+      <div class="grid g-main">
+        <div class="panel-c">
+          <h2>Reach over 30 days <span class="chart-tabs" role="group" aria-label="Chart range"><button type="button" aria-pressed="false" data-range="7">7 days</button><button type="button" aria-pressed="true" data-range="30">30 days</button></span></h2>
+          <div class="chart-wrap" id="chart-wrap"><svg id="chart" viewBox="0 0 640 240" width="100%" role="img" aria-label="Reach by day for LinkedIn, X and YouTube"></svg><div class="tip" id="tip"></div></div>
+          <div class="legend-r"><span><i style="background:var(--red)"></i>LinkedIn</span><span><i style="background:var(--blue)"></i>X</span><span><i style="background:var(--jade)"></i>YouTube</span></div>
+        </div>
+        <div class="panel-c">
+          <h2>Where your reach comes from</h2>
+          <div class="donut-wrap">
+            <svg width="150" height="150" viewBox="0 0 42 42" role="img" aria-label="LinkedIn 54%, X 21%, YouTube 15%, Facebook 10%" id="donut"></svg>
+            <div class="dl"><div><i style="background:#FF4365"></i>LinkedIn<b>54%</b></div><div><i style="background:#3B5BFF"></i>X<b>21%</b></div><div><i style="background:#12C99B"></i>YouTube<b>15%</b></div><div><i style="background:#FFC53D"></i>Facebook<b>10%</b></div></div>
+          </div>
+        </div>
+        <div class="panel-c">
+          <h2>Coming up <button class="act" type="button" data-view="planner">Open planner</button></h2>
+          <div class="up-list" id="up-list"></div>
+        </div>
+        <div class="panel-c">
+          <h2>Best post this month</h2>
+          <div class="best"><div class="img" aria-hidden="true" data-art="network"></div><div><b>Employee advocacy 101: your team is your best channel 📣</b><ul><li><b>12.4k</b>reached</li><li><b>1,032</b>likes</li><li><b>214</b>saves</li><li><b>96</b>shares</li></ul></div></div>
+          <p style="margin-top:14px;font-size:14px;background:#FFF1C7;padding:10px 12px;border-radius:12px"><b>Try next:</b> LinkedIn posts before 10 am got 2× the reach. Your Tuesday slot is free.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANNER -->
+    <section class="view" id="v-planner" aria-label="Planner">
+      <div class="panel-c">
+        <div class="cal-head">
+          <button class="nav-b" type="button" id="cal-prev" aria-label="Previous month"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <h2 id="cal-title" style="min-width:150px;justify-content:center">December 2026</h2>
+          <button class="nav-b" type="button" id="cal-next" aria-label="Next month"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          <div class="cal-filter" id="cal-filter" role="group" aria-label="Show channels"></div>
+        </div>
+        <div class="cal" id="cal"></div>
+        <p style="margin-top:12px;font-size:13.5px;color:var(--ink-2)">Click any day to add a post.</p>
+      </div>
+    </section>
+
+    <!-- INBOX -->
+    <section class="view" id="v-inbox" aria-label="Inbox">
+      <div class="inbox" id="inbox">
+        <div class="ib-list">
+          <div class="ib-tabs" role="group" aria-label="Filter messages"><button type="button" aria-pressed="true" data-ib="all">All</button><button type="button" aria-pressed="false" data-ib="Lead">Leads</button><button type="button" aria-pressed="false" data-ib="Review">Reviews</button><button type="button" aria-pressed="false" data-ib="Demo">Demos</button></div>
+          <div id="threads"></div>
+        </div>
+        <div class="conv" id="conv"></div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="view" id="v-results" aria-label="Results">
+      <div class="grid g-main">
+        <div class="panel-c"><h2>Reach by channel · November</h2>
+          <div class="hbars" id="hbars">
+            <div class="hb"><span>LinkedIn</span><div class="t"><i data-w="92" style="background:var(--red)"></i></div><b>26.0k</b></div>
+            <div class="hb"><span>X</span><div class="t"><i data-w="40" style="background:var(--blue)"></i></div><b>10.1k</b></div>
+            <div class="hb"><span>YouTube</span><div class="t"><i data-w="28" style="background:var(--jade)"></i></div><b>7.2k</b></div>
+            <div class="hb"><span>Facebook</span><div class="t"><i data-w="20" style="background:var(--yellow)"></i></div><b>4.9k</b></div>
+          </div>
+        </div>
+        <div class="panel-c"><h2>When your followers are online</h2>
+          <div class="heat" id="heat" role="img" aria-label="Heat map: followers most active on Friday and Saturday evenings"></div>
+        </div>
+        <div class="panel-c" style="grid-column:1/-1"><h2>Top posts</h2>
+          <div style="overflow-x:auto"><table class="tp"><thead><tr><th>Post</th><th>Reach</th><th>Likes</th><th>Saves</th><th>Clicks</th></tr></thead><tbody>
+            <tr><td><div class="pp"><i aria-hidden="true" data-art="network"></i>Employee advocacy 101: your team is your best channel</div></td><td>12.4k</td><td>1,032</td><td>214</td><td>188</td></tr>
+            <tr><td><div class="pp"><i aria-hidden="true" data-art="sprout"></i>Customer story: 10× social reach in 90 days</div></td><td>8.9k</td><td>740</td><td>402</td><td>96</td></tr>
+            <tr><td><div class="pp"><i aria-hidden="true" data-art="mic"></i>Webinar: AI for social amplification</div></td><td>6.2k</td><td>611</td><td>58</td><td>41</td></tr>
+            <tr><td><div class="pp"><i aria-hidden="true" data-art="mountain"></i>Year in review: 2026 at MarketBeam</div></td><td>5.1k</td><td>322</td><td>77</td><td>230</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMPTY VIEWS -->
+    <section class="view" id="v-predict" aria-label="Predictions">
+      <div class="grid g-pred" style="margin-bottom:18px">
+        <div class="panel-c">
+          <h2>Predict how a post will do</h2>
+          <form id="dp-form" novalidate>
+            <div class="two">
+              <div class="field"><label for="dp-format">Type of post</label><select class="input" id="dp-format"><option value="reel">Instagram Reel</option><option value="short">YouTube Short</option><option value="carousel">Carousel</option><option value="photo">Photo</option><option value="story">Story</option><option value="linkedin" selected>LinkedIn post</option></select></div>
+              <div class="field"><label for="dp-hour">Posting time</label><select class="input" id="dp-hour"><option value="9">9 am</option><option value="13">1 pm</option><option value="18">6 pm</option><option value="20" selected>8 pm</option><option value="23">11 pm</option></select></div>
+            </div>
+            <div class="field" id="dp-len-row"><label for="dp-len">Video length</label><div style="display:flex;gap:12px;align-items:center"><input type="range" id="dp-len" min="3" max="120" value="24" style="flex:1;accent-color:var(--red)"><output id="dp-len-out" for="dp-len" style="font-weight:700;min-width:56px;text-align:right">24 sec</output></div></div>
+            <div class="field"><label for="dp-cap">Caption</label><textarea class="input" id="dp-cap" style="min-height:90px">Your employees are your biggest megaphone 📣 What stops your team from sharing company posts? #EmployeeAdvocacy #B2BMarketing #MarketBeam</textarea></div>
+            <div style="display:grid;gap:2px;margin-bottom:14px">
+              <label class="check" style="margin:4px 0"><input type="checkbox" id="dp-hook"> The best moment is in the first 3 seconds</label>
+              <label class="check" style="margin:4px 0"><input type="checkbox" id="dp-subs" checked> Has subtitles</label>
+              <label class="check" style="margin:4px 0"><input type="checkbox" id="dp-sound"> Uses a trending sound</label>
+            </div>
+            <p style="font-size:13px;color:var(--ink-2)">The score updates as you change things.</p>
+          </form>
+        </div>
+        <div class="panel-c pred-panel" aria-live="polite">
+          <h2>Prediction <span id="dp-label" style="margin-left:auto;font:700 13px var(--body);padding:4px 12px;border-radius:999px">Good</span></h2>
+          <svg class="gauge" id="dp-gauge" viewBox="0 0 200 116" role="img" aria-label="Predicted score"></svg>
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;margin:12px 0">
+            <div style="background:var(--soft);border-radius:14px;padding:12px"><small style="color:var(--ink-2);font-weight:600;font-size:12.5px">Likely reach</small><b style="display:block;font:800 22px var(--display)" id="dp-range">–</b></div>
+            <div style="background:var(--soft);border-radius:14px;padding:12px"><small style="color:var(--ink-2);font-weight:600;font-size:12.5px">Likely engagement</small><b style="display:block;font:800 22px var(--display)" id="dp-eng">–</b></div>
+          </div>
+          <b style="font-size:14px">Make it better</b>
+          <ul id="dp-tips" style="list-style:none;display:grid;gap:6px;margin:6px 0 14px;font-size:14px"></ul>
+          <button class="btn btn-main btn-block" type="button" id="dp-schedule">Schedule this post</button>
+          <p style="font-size:12.5px;color:var(--ink-2);margin-top:10px">An estimate from your last 412 posts and similar B2B software companies. Not a promise.</p>
+        </div>
+      </div>
+      <div class="grid g-main" style="margin-bottom:18px">
+        <div class="panel-c"><h2>What to post next <small style="font:500 13px var(--body);color:var(--ink-2)">· updated Monday</small></h2>
+          <div class="sugg" id="sugg"></div>
+        </div>
+        <div class="panel-c"><h2>Idea generator</h2>
+          <form class="idea-form" id="idea-form"><label class="skip" for="idea-topic">Topic</label><input class="input" id="idea-topic" placeholder="e.g. AI, product launch, hiring" value="AI"><button class="btn btn-main btn-sm" type="submit">Get ideas</button></form>
+          <ul class="idea-list" id="idea-list" aria-live="polite"></ul>
+        </div>
+      </div>
+      <div class="grid g-main">
+        <div class="panel-c"><h2>Your history <span class="chart-tabs" role="group" aria-label="Year"><button type="button" aria-pressed="true" data-yr="2026">2026</button><button type="button" aria-pressed="false" data-yr="2025">2025</button><button type="button" aria-pressed="false" data-yr="cmp">Compare</button></span></h2>
+          <svg id="dh-chart" viewBox="0 0 640 240" width="100%" role="img" aria-label="Monthly reach history"></svg>
+        </div>
+        <div class="panel-c"><h2>All-time bests</h2>
+          <div class="hist-stats" id="dh-stats">
+            <div style="background:#FFE3E9"><small>Best month</small><b id="dh-best">Dec 2026</b><span id="dh-best-n">16.4k reached</span></div>
+            <div style="background:#D5F7EC"><small>Total this year</small><b id="dh-total">131k</b><span id="dh-total-n">+132% vs 2025</span></div>
+            <div style="background:#FFF1C7"><small>Best time</small><b>Tue 9 am</b><span>Across 412 posts</span></div>
+            <div style="background:#E2E7FF"><small>Best format</small><b>LinkedIn carousels</b><span>2.4× average reach</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="v-competitors" aria-label="Competitors"><div class="empty"><div class="art" style="background:#EEE3FF"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#8A4DFF" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg></div><h2>Add your first competitor</h2><p>Paste the Instagram or Facebook page of a business like yours. We'll show their growth and best posts next to yours.</p><button class="btn btn-main" type="button" data-toast="Competitor added">Add a competitor</button></div></section>
+    <section class="view" id="v-reports" aria-label="Reports"><div class="empty"><div class="art" style="background:#FFE9DA"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#FF8A3D" stroke-width="2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6zM9 13h6M9 17h4"/></svg></div><h2>Create your first report</h2><p>Pick the numbers you care about. We'll build a PDF and send it on the 1st of every month.</p><button class="btn btn-main" type="button" data-toast="Monthly report scheduled for 1 January">Create a monthly report</button></div></section>
+    <section class="view" id="v-connect" aria-label="AI and WhatsApp">
+      <div class="conn-grid">
+        <div class="cc on" style="--c:#10A37F" data-conn="ChatGPT"><header><span class="asst-ic" style="width:36px;height:36px;background:#10A37F" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21"><path d="M12 4l2.2 5.8L20 12l-5.8 2.2L12 20l-2.2-5.8L4 12l5.8-2.2z" fill="#fff"/></svg></span><b>ChatGPT</b><span class="state">Connected</span></header><p>Ask ChatGPT to schedule posts, check results and draft replies.</p><button class="btn btn-ghost" type="button">Disconnect</button></div>
+        <div class="cc" style="--c:#D97757" data-conn="Claude"><header><span class="asst-ic" style="width:36px;height:36px;background:#D97757" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3L6.3 17.7"/></g></svg></span><b>Claude</b><span class="state">Not connected</span></header><p>Add SocialNinja as a custom connector in Claude.</p><button class="btn btn-main" type="button">Connect</button></div>
+        <div class="cc" style="--c:#9B72CB" data-conn="Gemini"><header><span class="asst-ic" style="width:36px;height:36px;background:linear-gradient(135deg,#4285F4,#9B72CB 60%,#D96570)" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21"><path d="M12 3c.6 4.7 4.3 8.4 9 9-4.7.6-8.4 4.3-9 9-.6-4.7-4.3-8.4-9-9 4.7-.6 8.4-4.3 9-9z" fill="#fff"/></svg></span><b>Gemini</b><span class="state">Not connected</span></header><p>Add the SocialNinja MCP link in Gemini.</p><button class="btn btn-main" type="button">Connect</button></div>
+        <div class="cc on" style="--c:#25D366" data-conn="WhatsApp"><header><span class="asst-ic" style="width:36px;height:36px;background:#25D366" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21"><path d="M12 4.2a7.8 7.8 0 00-6.7 11.9L4.2 19.8l3.8-1a7.8 7.8 0 104-14.6z" fill="#fff"/></svg></span><b>WhatsApp</b><span class="state">Linked</span></header><p>+91 98••• ••210 can post, reply and approve by chat.</p><button class="btn btn-ghost" type="button">Unlink</button></div>
+      </div>
+      <div class="grid g-conn">
+        <div class="grid" style="gap:18px">
+          <div class="panel-c"><h2>Your connector link</h2>
+            <p style="font-size:14px;color:var(--ink-2);margin-bottom:4px">Paste this in ChatGPT, Claude or Gemini when adding a connector (MCP server). You'll log in to SocialNinja to allow it.</p>
+            <div class="url-box" style="margin:12px 0 0;max-width:none"><code id="d-mcp">https://mcp.socialninja.app/mcp</code><button type="button" id="d-copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg><span>Copy</span></button></div>
+          </div>
+          <div class="panel-c"><h2>What assistants can do</h2>
+            <div class="perm">
+              <label><span>Read results and messages<small>See reach, followers, DMs and reviews</small></span><span class="sw"><input type="checkbox" checked data-perm="Reading"><span></span></span></label>
+              <label><span>Create drafts<small>Add posts to your calendar as drafts</small></span><span class="sw"><input type="checkbox" checked data-perm="Drafts"><span></span></span></label>
+              <label><span>Reply to customers<small>Send replies to DMs and reviews</small></span><span class="sw"><input type="checkbox" data-perm="Replies"><span></span></span></label>
+              <label><span>Post without my OK<small>Off = everything waits for your approval</small></span><span class="sw"><input type="checkbox" data-perm="Posting without approval"><span></span></span></label>
+            </div>
+          </div>
+          <div class="panel-c"><h2>Recent assistant activity</h2>
+            <div class="log" id="ai-log">
+              <div><span class="asst-ic" style="width:28px;height:28px;background:#10A37F" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21"><path d="M12 4l2.2 5.8L20 12l-5.8 2.2L12 20l-2.2-5.8L4 12l5.8-2.2z" fill="#fff"/></svg></span><span>ChatGPT scheduled <b>Employee advocacy 101</b> for Tue 9 am</span><time>2h ago</time></div>
+              <div><span class="asst-ic" style="width:28px;height:28px;background:#25D366" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21"><path d="M12 4.2a7.8 7.8 0 00-6.7 11.9L4.2 19.8l3.8-1a7.8 7.8 0 104-14.6z" fill="#fff"/></svg></span><span>WhatsApp: you approved <b>Customer story: 10× reach</b></span><time>5h ago</time></div>
+              <div><span class="asst-ic" style="width:28px;height:28px;background:#10A37F" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21"><path d="M12 4l2.2 5.8L20 12l-5.8 2.2L12 20l-2.2-5.8L4 12l5.8-2.2z" fill="#fff"/></svg></span><span>ChatGPT read last week's results</span><time>Yesterday</time></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-c"><h2>Try it: chat with SocialNinja on WhatsApp</h2>
+          <div class="phone-wa wa-sim">
+            <div class="wa-top"><span class="av"><svg width="26" height="26" aria-hidden="true"><use href="#mark"/></svg></span><span><b>SocialNinja</b><small>Business account</small></span></div>
+            <div class="wa-body" id="wa-sim-body" aria-live="polite"><div class="wa sn">Hi {name}! 👋 I'm SocialNinja on WhatsApp. Try: <b>schedule</b>, <b>results</b>, <b>messages</b>, <b>approve</b> or <b>ideas</b>.<time>now</time></div></div>
+            <div class="wa-hints"><button type="button">post this tomorrow 7pm</button><button type="button">how did this week go?</button><button type="button">messages</button><button type="button">approve</button><button type="button">ideas for 2027</button></div>
+            <form class="wa-form" id="wa-sim-form"><label class="skip" for="wa-sim-in">Message</label><input id="wa-sim-in" placeholder="Message" autocomplete="off"><button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="v-bio" aria-label="Link in bio"><div class="empty"><div class="art" style="background:#FFE3E9"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></div><h2>Build your link in bio page</h2><p>Add your demo, pricing and careers links. Ready to paste in your Instagram bio in 2 minutes.</p><button class="btn btn-main" type="button" data-toast="Link in bio page created">Start building</button></div></section>
+  </div>
+</div>
+
+<!-- COMPOSER -->
+<div class="scrim" id="scrim" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <form class="m-form" id="compose-form" novalidate>
+      <h2 id="m-title">Create post <button type="button" id="m-close" aria-label="Close">×</button></h2>
+      <div class="m-mode" role="tablist" aria-label="How do you want to create this post?">
+        <button type="button" role="tab" id="mode-write" aria-selected="true" aria-controls="m-write-pane">✍️ Write it myself</button>
+        <button type="button" role="tab" id="mode-ai" aria-selected="false" aria-controls="m-ai-pane" tabindex="-1">✨ Create with AI</button>
+      </div>
+      <fieldset style="border:0"><legend class="skip">Post to</legend>
+        <div class="chans" id="chans"></div></fieldset>
+      <div class="ai-pane" id="m-ai-pane" role="tabpanel" aria-labelledby="mode-ai" hidden>
+        <div class="field"><label for="ai-topic">What is the post about?</label><input class="input" id="ai-topic" placeholder="e.g. AI-suggested posts for every employee" autocomplete="off"><span class="err" id="ai-topic-err"></span></div>
+        <div class="two">
+          <div class="field"><label for="ai-goal">Goal</label><select class="input" id="ai-goal"><option value="leads">Get demo requests</option><option value="awareness">Get noticed</option><option value="launch">Announce something new</option><option value="event">Fill a webinar or event</option><option value="hiring">Hire people</option></select></div>
+          <div class="field"><label for="ai-tone">Tone</label><select class="input" id="ai-tone"><option value="pro">Professional</option><option value="friendly">Friendly</option><option value="bold">Bold</option><option value="story">Storytelling</option></select></div>
+        </div>
+        <div class="ai-opts">
+          <label class="check"><input type="checkbox" id="ai-tags" checked> Hashtags</label>
+          <label class="check"><input type="checkbox" id="ai-emoji" checked> Emojis</label>
+          <label class="check"><input type="checkbox" id="ai-img" checked> Create an image</label>
+        </div>
+        <button type="button" class="btn btn-main btn-sm ai-go" id="ai-go">✨ Create 3 versions</button>
+        <div class="ai-out" id="ai-out" aria-live="polite"></div>
+      </div>
+      <div id="m-write-pane" role="tabpanel" aria-labelledby="mode-write">
+      <button type="button" class="drop" id="drop">📷 Add photo or video <span style="color:var(--blue);font-weight:600">· browse</span></button>
+      <div class="field"><label for="m-cap">Caption</label><textarea class="input" id="m-cap" placeholder="What do you want to say?" style="min-height:120px"></textarea><span class="err" id="m-cap-err"></span></div>
+      <div class="cap-tools"><button type="button" id="m-ai">✨ Suggest a caption</button><span class="count" id="m-count">0 / 2200</span></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="m-date">Date</label><input class="input" id="m-date" type="date"></div>
+        <div class="field"><label for="m-time">Time <span class="hint">· best: 9:00 am</span></label><input class="input" id="m-time" type="time" value="09:00"></div>
+      </div>
+      <div class="m-actions"><button class="btn btn-ghost btn-sm" type="button" id="m-draft">Save as draft</button><button class="btn btn-main btn-sm" type="submit">Schedule post</button></div>
+    </form>
+    <div class="m-prev" aria-label="Preview">
+      <h3>Preview</h3>
+      <div class="phone"><div class="ph" id="m-prev-head"><i></i>marketbeam</div><div class="pimg">📷 Your photo here</div><div class="pcap" id="m-prev-cap"><b>marketbeam</b><span style="color:var(--ink-2)">Your caption will show here.</span></div></div>
+      <div class="m-score" id="m-score" aria-live="polite"><span class="num" id="m-score-n">–</span><span><b id="m-score-l">Predicted score</b><small id="m-score-t">Write a caption to see how it might do.</small></span></div>
+      <p style="font-size:13px;color:var(--ink-2)">We'll resize the image for each channel automatically.</p>
+    </div>
+  </div>
+</div>
+
+<div class="dtoast" id="dtoast" role="status" aria-live="polite"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b id="dtoast-t">Done</b></div>
+
+<script src="js/site.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CH = {
+    ig: { name: 'Instagram', color: 'linear-gradient(135deg,#F58529,#DD2A7B 55%,#8134AF)', dot: '#E1306C', limit: 2200 },
+    fb: { name: 'Facebook', color: '#1877F2', dot: '#1877F2', limit: 63206 },
+    li: { name: 'LinkedIn', color: '#0A66C2', dot: '#0A66C2', limit: 3000 },
+    gb: { name: 'Google', color: '#34A853', dot: '#34A853', limit: 1500 },
+    yt: { name: 'YouTube', color: '#FF0000', dot: '#FF0000', limit: 5000 },
+    x:  { name: 'X', color: '#111', dot: '#111', limit: 280 },
+    th: { name: 'Threads', color: '#111', dot: '#111', limit: 500 },
+    tt: { name: 'TikTok', color: 'linear-gradient(135deg,#25F4EE,#111 45%,#111 55%,#FE2C55)', dot: '#FE2C55', limit: 2200 },
+    pi: { name: 'Pinterest', color: '#E60023', dot: '#E60023', limit: 500 },
+  };
+
+  /* Hand-drawn, nature-themed thumbnails (no external images). */
+  const ART = {
+    winter: '<rect width="48" height="48" fill="#DCEBF7"/><g stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M9 8v8M5 12h8M6.2 9.2l5.6 5.6M11.8 9.2l-5.6 5.6"/><path d="M39 6v6M36 9h6M37 7l4 4M41 7l-4 4"/></g><circle cx="41" cy="22" r="1.3" fill="#fff"/><circle cx="6" cy="27" r="1.1" fill="#fff"/><ellipse cx="24" cy="40" rx="15" ry="3.5" fill="#fff" opacity=".8"/><path d="M13 19h21v15a5 5 0 01-5 5H18a5 5 0 01-5-5z" fill="#D9483B"/><rect x="13" y="25" width="21" height="4" fill="#fff" opacity=".85"/><path d="M34 22h2a4.5 4.5 0 010 9h-2" stroke="#D9483B" stroke-width="2.6" fill="none"/><path d="M12 19c1-4 5-5 7-3 1-3 6-3 7 0 2-2 6-1 8 3z" fill="#FFF8EE"/><circle cx="27" cy="14.5" r="1.6" fill="#E85D75"/>',
+    beam: '<rect width="48" height="48" fill="#FFB347"/><g stroke="#FFF3D6" stroke-width="2.6" stroke-linecap="round"><path d="M24 6v6M11 11l4 4M37 11l-4 4M6 24h6M36 24h6"/></g><path d="M12 30a12 12 0 0124 0z" fill="#FFF3D6"/><path d="M0 30h48v18H0z" fill="#12C99B"/><path d="M0 36c8-4 16 2 24-1s16-5 24-1v14H0z" fill="#0E9F7A"/>',
+    mega: '<rect width="48" height="48" fill="#FFE3D6"/><path d="M11 21h6l15-8v22l-15-8h-6a2 2 0 01-2-2v-2a2 2 0 012-2z" fill="#FF6B4A"/><rect x="13" y="27" width="5" height="9" rx="2" fill="#E0533D"/><g stroke="#FF6B4A" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M36 19c2 2.5 2 7.5 0 10"/><path d="M39.5 15.5c4 4.5 4 12.5 0 17"/></g><path d="M8 9c3-1 5 1 5 4-3 1-5-1-5-4z" fill="#5BAE4A"/>',
+    network: '<rect width="48" height="48" fill="#EDE7F6"/><g stroke="#B9A7E8" stroke-width="2"><path d="M24 17L13 31M24 17l11 14M13 31h22"/></g><circle cx="24" cy="14" r="6" fill="#8A4DFF"/><circle cx="24" cy="12.5" r="2.3" fill="#fff"/><path d="M20.3 18c.8-2 2.2-3 3.7-3s2.9 1 3.7 3" fill="#fff"/><circle cx="12" cy="32" r="5.5" fill="#FF4365"/><circle cx="12" cy="30.6" r="2" fill="#fff"/><path d="M8.8 35.2c.7-1.8 1.9-2.6 3.2-2.6s2.5.8 3.2 2.6" fill="#fff"/><circle cx="36" cy="32" r="5.5" fill="#12C99B"/><circle cx="36" cy="30.6" r="2" fill="#fff"/><path d="M32.8 35.2c.7-1.8 1.9-2.6 3.2-2.6s2.5.8 3.2 2.6" fill="#fff"/><path d="M38 6c-3 .5-4.5 3-3.5 6 3-.5 4.5-3 3.5-6z" fill="#7CC36A"/>',
+    sprout: '<rect width="48" height="48" fill="#E3F2DC"/><circle cx="38" cy="10" r="5" fill="#FFC53D"/><path d="M6 38c6-3 12-3 18-3s12 0 18 3v10H6z" fill="#A0673F"/><path d="M24 36V22" stroke="#3E8A33" stroke-width="2.4" stroke-linecap="round"/><path d="M24 26c-7 0-10-5-10-10 6 0 10 4 10 10z" fill="#5BAE4A"/><path d="M24 23c0-7 4-11 10-11 0 7-4 11-10 11z" fill="#7CC36A"/><path d="M33 31l3-4 3 4" stroke="#0E9F7A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 27v9" stroke="#0E9F7A" stroke-width="2" stroke-linecap="round"/>',
+    mic: '<rect width="48" height="48" fill="#DCE6FF"/><rect x="18" y="8" width="12" height="20" rx="6" fill="#3B5BFF"/><path d="M21 14h6M21 18h6M21 22h6" stroke="#9DB0FF" stroke-width="1.6" stroke-linecap="round"/><path d="M14 23a10 10 0 0020 0" stroke="#17123A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M24 33v6M18 40h12" stroke="#17123A" stroke-width="2.4" stroke-linecap="round"/><path d="M8 14c3-1 5 1 5 4-3 1-5-1-5-4zM40 30c-3-1-5 1-5 4 3 1 5-1 5-4z" fill="#5BAE4A"/>',
+    tree: '<rect width="48" height="48" fill="#E5F4EA"/><path d="M24 7l9 12h-4l7 9h-5l6 9H11l6-9h-5l7-9h-4z" fill="#2E8B57"/><rect x="21.5" y="37" width="5" height="6" rx="1" fill="#8B5A3C"/><path d="M24 4l1.3 2.7 3 .4-2.2 2 .5 3-2.6-1.4-2.6 1.4.5-3-2.2-2 3-.4z" fill="#FFC53D"/><circle cx="20" cy="22" r="1.7" fill="#E8453C"/><circle cx="28" cy="27" r="1.7" fill="#FFC53D"/><circle cx="19" cy="32" r="1.7" fill="#3B5BFF"/><circle cx="30" cy="34" r="1.7" fill="#E8453C"/>',
+    plant: '<rect width="48" height="48" fill="#E8F5E9"/><path d="M24 30V16" stroke="#3E8A33" stroke-width="2" stroke-linecap="round"/><path d="M24 22c-8 0-11-6-11-11 7 0 11 5 11 11zM24 19c0-7 5-11 11-11 0 7-4 11-11 11z" fill="#5BAE4A"/><path d="M24 27c-5-1-8-4-8-8 5 0 8 3 8 8z" fill="#7CC36A"/><path d="M14 30h20l-2.5 12a2 2 0 01-2 1.6H18.5a2 2 0 01-2-1.6z" fill="#C8643B"/><rect x="13" y="29" width="22" height="4" rx="1.5" fill="#B4552F"/>',
+    flower: '<rect width="48" height="48" fill="#FF4365"/><g fill="#FFE3E9"><circle cx="24" cy="14" r="7"/><circle cx="33.5" cy="21" r="7"/><circle cx="30" cy="32" r="7"/><circle cx="18" cy="32" r="7"/><circle cx="14.5" cy="21" r="7"/></g><circle cx="24" cy="24" r="5.5" fill="#FFC53D"/>',
+    mountain: '<rect width="48" height="48" fill="#3B5BFF"/><circle cx="34" cy="14" r="5" fill="#FFC53D"/><path d="M4 40l13-19 8 11 5-6 14 14z" fill="#12C99B"/><path d="M17 21l4 6-4-2-4 2z" fill="#fff"/>',
+    leaf: '<rect width="48" height="48" fill="#12C99B"/><path d="M12 36C12 20 24 10 38 10c0 16-10 26-26 26z" fill="#D5F7EC"/><path d="M12 36L32 16" stroke="#12C99B" stroke-width="2.4" stroke-linecap="round"/>',
+  };
+  const art = k => `<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">${ART[k] || ART.beam}</svg>`;
+  const artFor = t => /holiday|christmas|🎄/i.test(t) ? 'tree' : /webinar|live|podcast|q&a/i.test(t) ? 'mic'
+    : /advocacy|employee|team|sharer|partner|thank/i.test(t) ? 'network' : /customer|story|10×|10x|reach|grow|benchmark/i.test(t) ? 'sprout'
+    : /launch|feature|\bai\b|tour|shipped|update/i.test(t) ? 'mega' : /hir|join us|careers/i.test(t) ? 'leaf' : /poll|question/i.test(t) ? 'plant'
+    : /founder|pushpa|year in review/i.test(t) ? 'flower' : 'beam';
+  /* Small platform logos instead of plain colour squares */
+  const PL = {
+    ig: '<rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="12" cy="12" r="3.8" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="17" cy="7" r="1.3" fill="#fff"/>',
+    fb: '<path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4A20 20 0 0014.3 4c-2.3 0-3.9 1.4-3.9 4v2.5H7.8v3h2.6V21z" fill="#fff"/>',
+    li: '<path d="M5 9h3.4v11H5zM6.7 3.5a2 2 0 110 4 2 2 0 010-4zM10.5 9h3.3v1.5c.5-.9 1.6-1.8 3.4-1.8 3.5 0 4.2 2.3 4.2 5.3v6H18v-5.3c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20h-3.6z" fill="#fff"/>',
+    gb: '<path d="M20.5 12.2c0-.6-.1-1.2-.2-1.7H12v3.3h4.8a4.1 4.1 0 01-1.8 2.7v2.2h2.9c1.7-1.6 2.6-3.9 2.6-6.5zM12 21c2.4 0 4.4-.8 5.9-2.2L15 16.6c-.8.5-1.8.9-3 .9-2.3 0-4.3-1.6-5-3.7H4v2.3A9 9 0 0012 21zM7 13.8a5.4 5.4 0 010-3.5V8H4a9 9 0 000 8.1zM12 6.6c1.3 0 2.5.5 3.4 1.3L18 5.4A9 9 0 004 8l3 2.3c.7-2.1 2.7-3.7 5-3.7z" fill="#fff"/>',
+    yt: '<path d="M10 8.5v7l6-3.5z" fill="#fff"/>',
+    x: '<path d="M5 4.5h4.2l3.6 5 4.3-5H19l-5.3 6.2 6 8.8h-4.2l-4-5.6-4.8 5.6H4.8l5.9-6.8z" fill="#fff"/>',
+    th: '<path d="M16.6 11.2c-.3-2.6-1.9-4-4.4-4-1.6 0-2.9.7-3.6 1.9l1.4 1c.5-.8 1.2-1.1 2.2-1.1 1.3 0 2.1.7 2.3 1.9a9 9 0 00-2.3-.2c-2.3.1-3.7 1.4-3.6 3.2.1 1.7 1.6 2.9 3.5 2.8 2.3-.1 3.4-1.7 3.7-3.6.7.4 1.1 1 1.3 1.7.3 1.2-.1 2.6-1.3 3.6-1 .9-2.3 1.3-3.9 1.3-3.6 0-6-2.4-6-6.6s2.4-6.6 6-6.6c3 0 5 1.6 5.7 4.3l1.7-.4C20.2 5.6 17.7 3.5 13.9 3.5 9.3 3.5 6.2 6.6 6.2 12s3.1 8.5 7.7 8.5c2.1 0 3.8-.6 5.1-1.8 1.7-1.6 2.3-3.7 1.6-5.6-.5-1.3-1.6-2.2-3-2.6zM12.5 15c-.9 0-1.6-.5-1.6-1.2 0-.8.7-1.3 1.8-1.4.6 0 1.2 0 1.8.2-.2 1.6-.9 2.4-2 2.4z" fill="#fff"/>',
+    tt: '<path d="M15.6 3.5c.3 2.2 1.6 3.7 3.8 3.9v2.9a6.9 6.9 0 01-3.7-1.2v6.2a5.4 5.4 0 11-5.4-5.4l.9.1v3a2.5 2.5 0 102 2.4V3.5z" fill="#fff"/>',
+    pi: '<path d="M12.3 3.5C7.6 3.5 5.2 6.8 5.2 9.6c0 1.7.6 3.2 2 3.8.2.1.4 0 .5-.2l.2-.8c.1-.3 0-.4-.1-.6-.4-.5-.7-1.2-.7-2.1 0-2.7 2-5.1 5.2-5.1 2.9 0 4.4 1.8 4.4 4.1 0 3.1-1.4 5.7-3.4 5.7-1.1 0-2-.9-1.7-2.1.3-1.4 1-2.9 1-3.9 0-.9-.5-1.6-1.5-1.6-1.2 0-2.1 1.2-2.1 2.8 0 1 .3 1.7.3 1.7l-1.4 6c-.4 1.8-.1 3.9 0 4.1h.5c.2-.3 1.4-2 1.8-3.3l.6-2.4c.4.7 1.4 1.2 2.4 1.2 3.1 0 5.3-2.9 5.3-6.7 0-2.9-2.5-5.6-6.2-5.6z" fill="#fff"/>',
+  };
+  const plogo = c => `<span class="pl" style="background:${CH[c].color}" title="${CH[c].name}"><svg viewBox="0 0 24 24" aria-hidden="true">${PL[c]}</svg></span>`;
+  document.querySelectorAll('[data-art]').forEach(el => el.innerHTML = art(el.dataset.art));
+  const today = new Date(2026, 11, 11); // demo date
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+  /* greeting */
+  let fullName = 'Pushpa Ithal'; try { fullName = sessionStorage.getItem('sn-name') || fullName; } catch (_) {}
+  const name = fullName.split(' ')[0];
+  const h = new Date().getHours();
+  $('#greet').textContent = `${h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'}, ${name} 👋`;
+  $('#me-name').textContent = fullName; $('#me-initial').textContent = name[0].toUpperCase();
+  $('#today-label').textContent = today.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · 9 posts ready this week · Sample data';
+  const wantsWelcome = new URLSearchParams(location.search).has('welcome');
+  let welcomeHidden = false; try { welcomeHidden = localStorage.getItem('sn-welcome-x') === '1'; } catch (_) {}
+  if (wantsWelcome || !welcomeHidden) $('#welcome').hidden = false;
+  $('#welcome-x').addEventListener('click', () => { $('#welcome').hidden = true; try { localStorage.setItem('sn-welcome-x', '1'); } catch (_) {} });
+
+  /* toast */
+  let tt; const toast = msg => { $('#dtoast-t').textContent = msg; $('#dtoast').classList.add('show'); clearTimeout(tt); tt = setTimeout(() => $('#dtoast').classList.remove('show'), 2600); };
+  $$('[data-toast]').forEach(b => b.addEventListener('click', () => toast(b.dataset.toast)));
+
+  /* views */
+  const sb = $('#sb'), mt = $('#menu-tg');
+  const titles = { home: null, planner: 'Planner', inbox: 'Inbox', results: 'Results', competitors: 'Competitors', reports: 'Reports', bio: 'Link in bio', connect: 'AI and WhatsApp', predict: 'Predictions' };
+  const greetText = () => $('#greet').dataset.g || ($('#greet').dataset.g = $('#greet').textContent);
+  greetText();
+  function go(v) {
+    $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    $$('#side-nav button').forEach(b => { if (b.dataset.view === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    $('#greet').textContent = titles[v] || $('#greet').dataset.g;
+    if (v === 'results') setTimeout(() => $$('#hbars i').forEach(i => i.style.width = i.dataset.w + '%'), 60);
+    sb.classList.remove('open'); mt.setAttribute('aria-expanded', 'false');
+    scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) go(b.dataset.view); });
+  mt.addEventListener('click', () => { const o = sb.classList.toggle('open'); mt.setAttribute('aria-expanded', o); });
+  const brands = ['MarketBeam', 'Pushpa Ithal', 'MarketBeam Careers'], brandArt = ['beam', 'flower', 'network']; let bi = 0;
+  $('#brand-sw').addEventListener('click', () => { bi = (bi + 1) % brands.length; $('#brand-name').textContent = brands[bi]; $('#brand-sw i').innerHTML = art(brandArt[bi]); $('#brand-sw').setAttribute('aria-label', 'Switch brand. Current brand: ' + brands[bi]); toast('Switched to ' + brands[bi]); });
+
+  /* KPI counters */
+  $$('[data-n]').forEach(el => {
+    const end = +el.dataset.n, dec = +(el.dataset.dec || 0), pre = el.dataset.prefix || '', suf = el.dataset.suffix || '', k = el.dataset.fmt === 'k';
+    const fmt = v => pre + (k ? (v / 1000).toFixed(1) + 'k' : dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-IN')) + suf;
+    if (reduce) { el.textContent = fmt(end); return; }
+    const t0 = performance.now(); (function s(t) { const p = Math.min(1, (t - t0) / 1200), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(end * e); if (p < 1) requestAnimationFrame(s); })(t0);
+  });
+
+  /* line chart */
+  const series = (() => { // deterministic demo data
+    let a = [], b = [], c = [], s1 = 900, s2 = 520, s3 = 260;
+    for (let i = 0; i < 30; i++) { s1 += Math.sin(i * 1.3) * 120 + 38; s2 += Math.cos(i * .9) * 60 + 14; s3 += Math.sin(i * .7) * 30 + 8; a.push(Math.round(s1)); b.push(Math.round(s2)); c.push(Math.round(s3)); }
+    return [{ k: 'LinkedIn', c: '#FF4365', d: a }, { k: 'X', c: '#3B5BFF', d: b }, { k: 'YouTube', c: '#12C99B', d: c }];
+  })();
+  const svg = $('#chart'), tip = $('#tip'), W = 640, H = 240, P = { l: 40, r: 10, t: 14, b: 26 };
+  function draw(n) {
+    const data = series.map(s => ({ ...s, d: s.d.slice(-n) }));
+    const max = Math.ceil(Math.max(...data.flatMap(s => s.d)) / 500) * 500;
+    const x = i => P.l + i * (W - P.l - P.r) / (n - 1), y = v => H - P.b - v / max * (H - P.t - P.b);
+    const path = d => d.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
+    let g = '';
+    for (let i = 0; i <= 4; i++) { const v = max / 4 * i, yy = y(v); g += `<line x1="${P.l}" x2="${W - P.r}" y1="${yy}" y2="${yy}" stroke="#EEEBF8"/><text x="${P.l - 8}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#55507A" font-family="Inter">${v >= 1000 ? v / 1000 + 'k' : v}</text>`; }
+    const lab = n === 30 ? [0, 7, 14, 21, 29] : [0, 1, 2, 3, 4, 5, 6];
+    lab.forEach(i => { const d = new Date(today); d.setDate(d.getDate() - (n - 1 - i)); g += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#55507A" font-family="Inter">${d.getDate()} ${d.toLocaleString('en-IN', { month: 'short' })}</text>`; });
+    const first = data[0];
+    g += `<path d="${path(first.d)} L${x(n - 1)} ${H - P.b} L${x(0)} ${H - P.b}Z" fill="url(#ga)" opacity=".5"/>`;
+    data.forEach((s, k) => g += `<path class="ln" d="${path(s.d)}" fill="none" stroke="${s.c}" stroke-width="${k ? 3 : 4}" stroke-linecap="round" stroke-linejoin="round"/>`);
+    g += `<line id="hover-l" x1="0" x2="0" y1="${P.t}" y2="${H - P.b}" stroke="#17123A" stroke-dasharray="3 4" opacity="0"/>`;
+    data.forEach((s, k) => g += `<circle class="hd" data-k="${k}" r="5" fill="#fff" stroke="${s.c}" stroke-width="3" opacity="0"/>`);
+    svg.innerHTML = `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4365" stop-opacity=".35"/><stop offset="1" stop-color="#FF4365" stop-opacity="0"/></linearGradient></defs>` + g + `<rect x="${P.l}" y="0" width="${W - P.l - P.r}" height="${H}" fill="transparent" id="hit"/>`;
+    if (!reduce) $$('.ln', svg).forEach((p, k) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.getBoundingClientRect(); p.style.transition = `stroke-dashoffset 1.2s ${k * .15}s ease`; p.style.strokeDashoffset = 0; });
+    const hit = $('#hit', svg), hl = $('#hover-l', svg), dots = $$('.hd', svg);
+    const move = ev => {
+      const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
+      const i = Math.max(0, Math.min(n - 1, Math.round((px - P.l) / (W - P.l - P.r) * (n - 1))));
+      hl.setAttribute('x1', x(i)); hl.setAttribute('x2', x(i)); hl.setAttribute('opacity', .4);
+      dots.forEach((d, k) => { d.setAttribute('cx', x(i)); d.setAttribute('cy', y(data[k].d[i])); d.setAttribute('opacity', 1); });
+      const d = new Date(today); d.setDate(d.getDate() - (n - 1 - i));
+      tip.innerHTML = `${d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}<br>` + data.map(s => `<span style="color:${s.c}">●</span> ${s.d[i].toLocaleString('en-IN')}`).join('&nbsp; ');
+      tip.style.left = (x(i) / W * 100) + '%'; tip.style.top = (y(data[0].d[i]) / H * 100) + '%'; tip.classList.add('show');
+    };
+    hit.addEventListener('pointermove', move);
+    hit.addEventListener('pointerleave', () => { tip.classList.remove('show'); hl.setAttribute('opacity', 0); dots.forEach(d => d.setAttribute('opacity', 0)); });
+  }
+  draw(30);
+  $$('[data-range]').forEach(b => b.addEventListener('click', () => { $$('[data-range]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(+b.dataset.range); b.closest('h2').firstChild.textContent = `Reach over ${b.dataset.range} days `; }));
+
+  /* donut */
+  (() => {
+    const parts = [[54, '#FF4365'], [21, '#3B5BFF'], [15, '#12C99B'], [10, '#FFC53D']]; let off = 25, g = '<circle cx="21" cy="21" r="15.9" fill="none" stroke="#F1EFFA" stroke-width="6"/>';
+    parts.forEach(([p, c], i) => { g += `<circle cx="21" cy="21" r="15.9" fill="none" stroke="${c}" stroke-width="6" stroke-dasharray="${reduce ? p : 0} ${100 - (reduce ? p : 0)}" stroke-dashoffset="${off}" data-p="${p}" style="transition:stroke-dasharray 1s ${i * .15}s ease"/>`; off -= p; });
+    g += '<text x="21" y="20.5" text-anchor="middle" font-size="6" font-weight="800" fill="#17123A" font-family="Bricolage Grotesque, Inter">48.2k</text><text x="21" y="26" text-anchor="middle" font-size="3" fill="#55507A" font-family="Inter">reached</text>';
+    const d = $('#donut'); d.innerHTML = g;
+    requestAnimationFrame(() => requestAnimationFrame(() => $$('circle[data-p]', d).forEach(c => c.setAttribute('stroke-dasharray', `${c.dataset.p} ${100 - c.dataset.p}`))));
+  })();
+
+  /* posts store */
+  const posts = [
+    { d: 11, t: '09:00', ch: ['li', 'x'], cap: 'Employee advocacy 101: your team is your best channel' },
+    { d: 12, t: '10:00', ch: ['li'], cap: 'Customer story: 10× social reach in 90 days' },
+    { d: 13, t: '13:00', ch: ['x'], cap: "Poll: who shares your company's posts?" },
+    { d: 14, t: '09:30', ch: ['li'], cap: "We're hiring a product marketer" },
+    { d: 15, t: '11:00', ch: ['li', 'yt'], cap: 'Live webinar: AI for social amplification' },
+    { d: 17, t: '18:00', ch: ['yt'], cap: 'Short: 60-second MarketBeam product tour' },
+    { d: 18, t: '09:00', ch: ['li'], cap: 'Founder note from Pushpa: why we built MarketBeam' },
+    { d: 20, t: '11:00', ch: ['li', 'x'], cap: 'New feature: AI-suggested posts for every employee' },
+    { d: 24, t: '10:00', ch: ['li', 'x', 'fb'], cap: 'Happy holidays from the MarketBeam team 🎄' },
+    { d: 3, t: '09:00', ch: ['li'], cap: 'Launch: leaderboard for your top sharers' },
+    { d: 5, t: '12:00', ch: ['x', 'fb'], cap: '5 tips to grow your company page' },
+    { d: 8, t: '09:00', ch: ['li'], cap: 'Thank you to our customers and partners' },
+    { d: 9, t: '10:00', ch: ['li'], cap: 'Carousel: B2B social media benchmarks 2026' },
+  ].map(p => ({ ...p, date: new Date(2026, 11, p.d) }));
+
+  const fmtWhen = p => { const diff = Math.round((p.date - today) / 864e5); const day = diff === 0 ? 'Today' : diff === 1 ? 'Tomorrow' : p.date.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric' }); const [hh, mm] = p.t.split(':'); const hr = +hh % 12 || 12; return `${day}, ${hr}${mm !== '00' ? ':' + mm : ''} ${+hh < 12 ? 'am' : 'pm'}`; };
+    function renderUpcoming() {
+    const up = posts.filter(p => p.date >= today).sort((a, b) => a.date - b.date || a.t.localeCompare(b.t)).slice(0, 4);
+    $('#up-list').innerHTML = up.map((p, i) => `<div class="up"><span class="th">${art(artFor(p.cap))}</span><div><b>${p.cap}</b><small>${p.ch.map(c => CH[c].name).join(', ')}<span class="pdots">${p.ch.map(plogo).join('')}</span></small></div><span class="when">${fmtWhen(p)}</span></div>`).join('');
+  }
+  renderUpcoming();
+
+  /* planner */
+  let calMonth = new Date(2026, 11, 1); const show = new Set(Object.keys(CH));
+  $('#cal-filter').innerHTML = Object.entries(CH).map(([k, c]) => `<button type="button" aria-pressed="true" data-ch="${k}">${plogo(k)}${c.name}</button>`).join('');
+  $$('#cal-filter button').forEach(b => b.addEventListener('click', () => { const k = b.dataset.ch, on = b.getAttribute('aria-pressed') === 'true'; b.setAttribute('aria-pressed', !on); on ? show.delete(k) : show.add(k); renderCal(); }));
+  function renderCal(newKey) {
+    const y = calMonth.getFullYear(), m = calMonth.getMonth();
+    $('#cal-title').textContent = calMonth.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+    const first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
+    let html = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => `<div class="dow">${d}</div>`).join('');
+    for (let i = 0; i < first; i++) html += '<div class="cell out" aria-hidden="true"></div>';
+    for (let d = 1; d <= days; d++) {
+      const date = new Date(y, m, d), isToday = iso(date) === iso(today);
+      const evs = posts.filter(p => iso(p.date) === iso(date)).flatMap(p => p.ch.filter(c => show.has(c)).map(c => ({ p, c })));
+      const label = `${date.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}, ${evs.length ? evs.length + ' posts' : 'no posts'}. Add a post.`;
+      html += `<button type="button" class="cell${isToday ? ' today' : ''}" data-date="${iso(date)}" aria-label="${label}"><span class="d">${d}</span><span class="add" aria-hidden="true">+</span>${evs.slice(0, 3).map(({ p, c }) => `<span class="ev${newKey && p.key === newKey ? ' new' : ''}" style="background:${CH[c].color}" title="${p.cap}">${p.t} ${p.cap}</span>`).join('')}${evs.length > 3 ? `<span style="font-size:11px;font-weight:700;color:var(--ink-2)">+${evs.length - 3} more</span>` : ''}</button>`;
+    }
+    $('#cal').innerHTML = html;
+    $$('#cal .cell[data-date]').forEach(c => c.addEventListener('click', () => openComposer(c.dataset.date)));
+  }
+  $('#cal-prev').addEventListener('click', () => { calMonth.setMonth(calMonth.getMonth() - 1); renderCal(); });
+  $('#cal-next').addEventListener('click', () => { calMonth.setMonth(calMonth.getMonth() + 1); renderCal(); });
+  renderCal();
+
+  /* inbox */
+  const threads = [
+    { id: 1, who: 'Daniel R.', c: '#8A4DFF', ch: 'li', tag: 'Demo', tc: ['#FFE3E9', '#B3123A'], time: '2m', unread: true, msgs: [['Hi Pushpa! We have 300 employees and want them sharing our posts. Can we book a demo?', 'them', '9:42 am'], ['Next Tuesday works for us 🙏', 'them', '9:43 am']] },
+    { id: 2, who: 'Neha K.', c: '#FF4365', ch: 'li', tag: 'Lead', tc: ['#E2E7FF', '#2A43C9'], time: '1h', unread: true, msgs: [['Hello, does MarketBeam work with Slack and Microsoft Teams? We are a marketing team of 40.', 'them', '8:50 am']] },
+    { id: 3, who: 'Google review · ★★★★☆', c: '#12C99B', ch: 'gb', tag: 'Review', tc: ['#FFF1C7', '#8A5A00'], time: '3h', unread: true, msgs: [['Our employees shared 5× more posts in the first month. Setup took a little longer than we expected.', 'them', '6:10 am']] },
+    { id: 4, who: 'Rahul M.', c: '#3B5BFF', ch: 'x', tag: 'Happy', tc: ['#DDF8EF', '#0B7A5C'], time: '5h', unread: true, msgs: [['Loved the webinar on social amplification, the sharing leaderboard idea is 🔥', 'them', 'Yesterday']] },
+    { id: 5, who: 'Sofia L.', c: '#FFC53D', ch: 'li', tag: 'Demo', tc: ['#FFE3E9', '#B3123A'], time: '1d', unread: false, msgs: [['Can we get a demo for our sales team on the 20th?', 'them', 'Yesterday'], ['Of course! How many people will join?', 'me', 'Yesterday'], ['About 12 people, around 10 am', 'them', 'Yesterday']] },
+  ];
+  const quick = { Demo: ['Happy to! Here is my calendar link.', 'Please share a time that works and how many people will join.'], Lead: ['Yes, we connect with Slack and Teams. Want a quick call?', 'Sharing our product overview now.'], Review: ['Thank you! We are making setup faster this quarter.', 'Thanks for the honest feedback, it really helps us.'], Happy: ['Thank you! Made our day ❤️', 'So glad you enjoyed it!'] };
+  let current = 1, ibFilter = 'all';
+  const unreadCount = () => { const n = threads.filter(t => t.unread).length; $('#inbox-count').textContent = n; $('#inbox-count').hidden = !n; };
+  function renderThreads() {
+    $('#threads').innerHTML = threads.filter(t => ibFilter === 'all' || t.tag === ibFilter).map(t => `<button type="button" class="thread${t.unread ? ' unread' : ''}" data-id="${t.id}" ${t.id === current ? 'aria-current="true"' : ''}><span class="ava" style="background:${t.c}">${t.who[0]}<i style="background:${CH[t.ch].dot}"></i></span><span><b>${t.who}</b><p>${t.msgs[t.msgs.length - 1][0]}</p></span><time>${t.time}</time></button>`).join('') || '<p style="padding:20px;color:var(--ink-2)">No messages here. Nice work!</p>';
+    $$('#threads .thread').forEach(b => b.addEventListener('click', () => { current = +b.dataset.id; const t = threads.find(x => x.id === current); t.unread = false; unreadCount(); renderThreads(); renderConv(); $('#inbox').classList.add('show-conv'); }));
+  }
+  function renderConv(anim) {
+    const t = threads.find(x => x.id === current);
+    $('#conv').innerHTML = `<div class="conv-h"><button class="icon-btn menu-tg" type="button" id="conv-back" aria-label="Back to messages" style="width:38px;height:38px">←</button><span class="ava" style="background:${t.c};width:40px;height:40px">${t.who[0]}<i style="background:${CH[t.ch].dot}"></i></span><span><b>${t.who}</b><small>via ${CH[t.ch].name}</small></span><span class="tag" style="background:${t.tc[0]};color:${t.tc[1]}">${t.tag}</span></div>
+      <div class="msgs" id="msgs">${t.msgs.map(([m, w, tm], i) => `<div class="b${w === 'me' ? ' me' : ''}${anim && i === t.msgs.length - 1 ? ' new' : ''}">${m}<small>${tm}</small></div>`).join('')}</div>
+      <div class="quick">${(quick[t.tag] || []).map(q => `<button type="button">${q}</button>`).join('')}</div>
+      <form class="reply" id="reply"><label class="skip" for="reply-in">Reply</label><input class="input" id="reply-in" placeholder="Write a reply…" autocomplete="off"><button class="btn btn-main btn-sm" type="submit">Send</button></form>`;
+    const ms = $('#msgs'); ms.scrollTop = ms.scrollHeight;
+    $$('.quick button').forEach(b => b.addEventListener('click', () => { $('#reply-in').value = b.textContent; $('#reply-in').focus(); }));
+    $('#reply').addEventListener('submit', e => { e.preventDefault(); const v = $('#reply-in').value.trim(); if (!v) return $('#reply-in').focus(); t.msgs.push([v, 'me', 'Just now']); renderConv(true); renderThreads(); toast('Reply sent to ' + t.who.split(' ')[0]); $('#reply-in').focus(); });
+    const back = $('#conv-back'); if (back) back.addEventListener('click', () => $('#inbox').classList.remove('show-conv'));
+  }
+  $$('[data-ib]').forEach(b => b.addEventListener('click', () => { ibFilter = b.dataset.ib; $$('[data-ib]').forEach(x => x.setAttribute('aria-pressed', x === b)); renderThreads(); }));
+  threads[0].unread = false; unreadCount(); renderThreads(); renderConv();
+
+  /* heat map */
+  (() => {
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], slots = ['9 am', '12 pm', '3 pm', '6 pm', '9 pm'];
+    let g = '<span></span>' + days.map(d => `<span>${d}</span>`).join('');
+    slots.forEach((s, r) => { g += `<span>${s}</span>`; days.forEach((d, c) => { const v = Math.min(1, .15 + (r === 4 ? .55 : r === 3 ? .35 : .1) + (c >= 4 ? .25 : 0) + ((r * 7 + c) % 3) * .05); g += `<i style="background:rgba(255,67,101,${v.toFixed(2)})" title="${d} ${s}"></i>`; }); });
+    $('#heat').innerHTML = g;
+  })();
+
+
+
+  /* predictions */
+  const dpIds = ['dp-format', 'dp-hour', 'dp-len', 'dp-cap', 'dp-hook', 'dp-subs', 'dp-sound'];
+  function dpRun() {
+    const v = id => $('#' + id), fmt = v('dp-format').value;
+    $('#dp-len-row').hidden = !SNPredict.isVideo(fmt); $('#dp-len-out').textContent = v('dp-len').value + ' sec';
+    const r = SNPredict.score({ format: fmt, hour: v('dp-hour').value, length: v('dp-len').value, caption: v('dp-cap').value, hook: v('dp-hook').checked, subtitles: v('dp-subs').checked, sound: v('dp-sound').checked });
+    SNPredict.gauge($('#dp-gauge'), r.score, r.color);
+    $('#dp-label').textContent = r.label; $('#dp-label').style.background = r.color;
+    $('#dp-range').textContent = `${r.low} to ${r.high}`; $('#dp-eng').textContent = r.eng;
+    $('#dp-tips').innerHTML = (r.tips.length ? r.tips : ['Looks great. Post it!']).map(t => `<li style="display:flex;gap:8px"><span style="color:var(--red);font-weight:800">→</span>${t}</li>`).join('');
+  }
+  let dpTimer; $('#dp-form').addEventListener('input', () => { clearTimeout(dpTimer); dpTimer = setTimeout(dpRun, 180); });
+  $('#dp-schedule').addEventListener('click', () => { openComposer(); cap.value = $('#dp-cap').value; updCount(); updScore(); });
+
+  const addDraft = (title, daysAhead, time, ch) => {
+    const d = new Date(today); d.setDate(d.getDate() + daysAhead); const key = Date.now() + Math.random();
+    posts.push({ key, d: d.getDate(), t: time, ch, cap: title, date: d }); renderUpcoming(); calMonth = new Date(d.getFullYear(), d.getMonth(), 1); renderCal(key);
+    return d;
+  };
+  const SUGG = [
+    ['mic', '', 'Live Q&A: how employee advocacy drives pipeline', 'LinkedIn Live · Tue 9 am · 88/100 · 9k to 12k', 5, '09:00', ['li']],
+    ['sprout', '', 'Customer story carousel: from 2k to 20k reach', 'Carousel · Thu 10 am · 76/100 · 6k to 8k', 7, '10:00', ['li', 'x']],
+    ['plant', '', 'Poll: how often does your team share company news?', 'Poll · Fri 1 pm · 64/100 · 2k to 3k', 9, '13:00', ['li', 'x']],
+  ];
+  $('#sugg').innerHTML = SUGG.map((g, n) => `<div class="sg"><span class="th">${art(g[0])}</span><span><b>${g[2]}</b><small>${g[3]}</small></span><button class="btn btn-ghost" type="button" data-sg="${n}">Add to planner</button></div>`).join('');
+  $$('[data-sg]').forEach(b => b.addEventListener('click', () => {
+    const g = SUGG[+b.dataset.sg], d = addDraft(g[2], g[4], g[5], g[6]);
+    b.textContent = 'Added ✓'; b.disabled = true; b.closest('.sg').classList.add('added');
+    toast(`Added to ${d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}`);
+  }));
+
+  const IDEA_T = [['LinkedIn', '#0A66C2', t => `Founder take: what ${t} means for B2B marketing`], ['Carousel', '#3B5BFF', t => `5 ways your employees can share ${t} news`], ['Video', '#FF4365', t => `60-second tip: talking about ${t} on LinkedIn`], ['Poll', '#8A4DFF', t => `Poll: is your team ready for ${t}?`], ['Story', '#E0A800', t => `Customer story: ${t} results with MarketBeam`]];
+  function ideasFor(topic) {
+    const t = (topic || 'this week').trim();
+    $('#idea-list').innerHTML = IDEA_T.map(([f, c, fn], n) => `<li style="animation-delay:${n * 60}ms"><span class="fmt" style="background:${c}">${f}</span>${fn(t)}<button type="button" data-idea-add="${n}">+ Draft</button></li>`).join('');
+    $$('[data-idea-add]').forEach(b => b.addEventListener('click', () => { const n = +b.dataset.ideaAdd; addDraft(IDEA_T[n][2](t), 3 + n, '09:00', ['li']); b.textContent = 'Added ✓'; b.disabled = true; toast('Idea saved as a draft'); }));
+  }
+  $('#idea-form').addEventListener('submit', e => { e.preventDefault(); ideasFor($('#idea-topic').value); });
+
+  const HY = { 2025: [3.1, 3.4, 3.2, 3.9, 4.4, 4.1, 4.8, 5.2, 5.0, 5.9, 6.4, 7.1], 2026: [6.8, 7.4, 8.1, 7.9, 9.2, 10.4, 11.1, 12.6, 12.0, 13.8, 15.2, 16.4] };
+  const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function drawHist(mode) {
+    const W = 640, H = 240, P = 34, max = 18, bw = (W - P - 10) / 12, ys = mode === 'cmp' ? ['2025', '2026'] : [mode];
+    let g = '';
+    for (let v = 0; v <= max; v += 6) { const y = H - 28 - v / max * (H - 50); g += `<line x1="${P}" x2="${W - 10}" y1="${y}" y2="${y}" stroke="#EEEBF8"/><text x="${P - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="#55507A" font-family="Inter">${v}k</text>`; }
+    MN.forEach((m, i) => {
+      ys.forEach((yr, k) => {
+        const val = HY[yr][i], h = val / max * (H - 50), w = ys.length > 1 ? bw * .34 : bw * .6, x = P + i * bw + (ys.length > 1 ? bw * (.13 + k * .38) : bw * .2);
+        const best = Math.max(...HY[yr]) === val;
+        g += `<rect class="hb2" x="${x}" y="${H - 28 - h}" width="${w}" height="${h}" rx="5" fill="${ys.length > 1 && k === 0 ? '#D6D2EC' : best ? '#FF4365' : '#3B5BFF'}" style="animation-delay:${i * 35}ms"><title>${m} ${yr}: ${val}k</title></rect>`;
+      });
+      g += `<text x="${P + i * bw + bw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#55507A" font-family="Inter">${m}</text>`;
+    });
+    $('#dh-chart').innerHTML = g;
+    const yr = mode === 'cmp' ? '2026' : mode, arr = HY[yr], bi = arr.indexOf(Math.max(...arr)), tot = arr.reduce((a, b) => a + b, 0);
+    $('#dh-best').textContent = `${MN[bi]} ${yr}`; $('#dh-best-n').textContent = `${arr[bi]}k reached`;
+    $('#dh-total').textContent = Math.round(tot) + 'k';
+    $('#dh-total-n').textContent = yr === '2026' ? `+${Math.round((tot / HY[2025].reduce((a, b) => a + b, 0) - 1) * 100)}% vs 2025` : 'Your first full year';
+  }
+  $$('[data-yr]').forEach(b => b.addEventListener('click', () => { $$('[data-yr]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawHist(b.dataset.yr); }));
+  let predReady = false;
+  document.addEventListener('click', e => { const b = e.target.closest('[data-view="predict"]'); if (b && !predReady) { predReady = true; dpRun(); ideasFor('AI'); drawHist('2026'); } });
+
+  /* AI + WhatsApp connections */
+  const stamp = () => new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+  const logAdd = html => { const l = $('#ai-log'); l.insertAdjacentHTML('afterbegin', `<div><span class="asst-ic" style="width:28px;height:28px;background:var(--ink)"></span><span>${html}</span><time>Just now</time></div>`); };
+  $$('.cc').forEach(c => $('button', c).addEventListener('click', () => {
+    const name = c.dataset.conn, on = !c.classList.contains('on'), btn = $('button', c), wa = name === 'WhatsApp';
+    if (on) { btn.disabled = true; btn.textContent = wa ? 'Linking…' : 'Opening log in…'; }
+    setTimeout(() => {
+      c.classList.toggle('on', on); btn.disabled = false;
+      $('.state', c).textContent = on ? (wa ? 'Linked' : 'Connected') : (wa ? 'Not linked' : 'Not connected');
+      btn.textContent = on ? (wa ? 'Unlink' : 'Disconnect') : (wa ? 'Link' : 'Connect');
+      btn.className = 'btn ' + (on ? 'btn-ghost' : 'btn-main');
+      toast(`${name} ${on ? (wa ? 'linked' : 'connected') : (wa ? 'unlinked' : 'disconnected')}`);
+      logAdd(`${name} ${on ? 'was connected' : 'was disconnected'}`);
+    }, on ? 900 : 0);
+  }));
+  $('#d-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#d-mcp').textContent); } catch (_) {} toast('Connector link copied'); });
+  $$('[data-perm]').forEach(i => i.addEventListener('change', () => toast(`${i.dataset.perm} ${i.checked ? 'allowed' : 'turned off'}`)));
+
+  const waBody = $('#wa-sim-body'), waIn = $('#wa-sim-in');
+  waBody.innerHTML = waBody.innerHTML.replace('{name}', name);
+  const waAdd = (html, me) => { waBody.insertAdjacentHTML('beforeend', `<div class="wa ${me ? 'me' : 'sn'}">${html}<time>${stamp()}${me ? ' ✓✓' : ''}</time></div>`); waBody.scrollTop = waBody.scrollHeight; };
+  function waReply(t) {
+    const q = t.toLowerCase();
+    if (/(post|schedule)/.test(q)) {
+      const d = new Date(today); d.setDate(d.getDate() + 1); const key = Date.now();
+      posts.push({ key, d: d.getDate(), t: '09:00', ch: ['li', 'x'], cap: 'Team update from WhatsApp', date: d });
+      renderUpcoming(); renderCal(key); logAdd('WhatsApp scheduled <b>Team update from WhatsApp</b> for tomorrow 9 am');
+      return 'Done ✅ Scheduled for <b>tomorrow, 9:00 am</b> on LinkedIn and X. You can see it in your Planner.<br><br>Want a caption? Reply <b>caption</b>.';
+    }
+    if (/caption/.test(q)) return 'How about: <i>"Your team is your biggest megaphone 📣 What would happen if every employee shared one post a week?"</i> Reply <b>use it</b> to add it.';
+    if (/use it/.test(q)) return 'Added the caption to tomorrow\'s post ✍️';
+    if (/(result|week|how did)/.test(q)) return '📈 This week: reach <b>12,400 (up 18%)</b>, <b>+214 followers</b>. Best post: Tuesday LinkedIn post. Tip: post on LinkedIn before 10 am.';
+    if (/(message|dm|inbox)/.test(q)) { const n = threads.filter(x => x.unread).length; return n ? `💬 You have <b>${n} new messages</b>. Newest from ${threads.find(x => x.unread).who}: "${threads.find(x => x.unread).msgs.slice(-1)[0][0]}"<br>Reply <b>answer</b> to send a friendly reply.` : 'Inbox is clear. Nice work! 🎉'; }
+    if (/answer/.test(q)) { const th = threads.find(x => x.unread); if (!th) return 'No messages waiting.'; th.unread = false; th.msgs.push(['Thank you for your message! We\'ll get back to you shortly 😊', 'me', 'Just now']); unreadCount(); renderThreads(); return `Replied to ${th.who} ✅`; }
+    if (/approve/.test(q)) { logAdd('WhatsApp: you approved <b>Happy holidays from the MarketBeam team</b>'); return '✅ Approved <b>Happy holidays from the MarketBeam team</b>. It goes live on 24 Dec, 10:00 am.'; }
+    if (/(idea|diwali|christmas|caption)/.test(q)) return '💡 Ideas:<br>1. Founder story: why we built MarketBeam<br>2. Monthly "top sharers" leaderboard post<br>3. 2026 year-in-review carousel<br>Reply <b>1</b>, <b>2</b> or <b>3</b> to add it as a draft.';
+    if (/^[123]$/.test(q.trim())) { logAdd('WhatsApp added a draft idea to your calendar'); return 'Saved as a draft in your Planner 📝'; }
+    if (/(pause|stop)/.test(q)) return '⏸️ All scheduled posts are paused. Reply <b>resume</b> to start again.';
+    if (/resume/.test(q)) return '▶️ Posting resumed.';
+    return 'I can help with <b>schedule</b>, <b>results</b>, <b>messages</b>, <b>approve</b> or <b>ideas</b>. What would you like to do?';
+  }
+  function waSend(t) {
+    t = t.trim(); if (!t) return;
+    waAdd(t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])), true);
+    waBody.insertAdjacentHTML('beforeend', '<div class="typing" id="wa-typing"><i></i><i></i><i></i></div>'); waBody.scrollTop = waBody.scrollHeight;
+    setTimeout(() => { const ty = $('#wa-typing'); ty && ty.remove(); waAdd(waReply(t)); }, reduce ? 0 : 700);
+  }
+  $('#wa-sim-form').addEventListener('submit', e => { e.preventDefault(); waSend(waIn.value); waIn.value = ''; waIn.focus(); });
+  $$('.wa-hints button').forEach(b => b.addEventListener('click', () => waSend(b.textContent)));
+
+  /* composer */
+  const scrim = $('#scrim'), cap = $('#m-cap'); let lastFocus;
+  $('#chans').innerHTML = Object.entries(CH).map(([k, c]) => `<label><input type="checkbox" value="${k}" ${['li', 'x'].includes(k) ? 'checked' : ''}><span>${plogo(k)}${c.name}</span></label>`).join('');
+  const chosen = () => $$('#chans input:checked').map(i => i.value);
+  const handle = () => brands[bi].toLowerCase().replace(/[^a-z0-9]/g, '');
+  const limit = () => Math.min(...chosen().map(k => CH[k].limit), 2200);
+  function updCount() {
+    const n = cap.value.length, L = limit();
+    $('#m-count').textContent = `${n} / ${L}${chosen().includes('x') ? ' (X limit)' : ''}`; $('#m-count').classList.toggle('over', n > L);
+    $('#m-prev-head').innerHTML = `<i>${art(brandArt[bi])}</i>${handle()}<span class="ph-ch">${chosen().map(plogo).join('')}</span>`;
+    $('#m-prev-cap').innerHTML = `<b>${handle()}</b>` + (cap.value ? cap.value.replace(/[&<>]/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[s])) : '<span style="color:var(--ink-2)">Your caption will show here.</span>');
+  }
+  function updScore() {
+    const ch = chosen(), r = SNPredict.score({ format: ch.includes('yt') ? 'short' : ch.includes('ig') ? 'reel' : ch.includes('li') ? 'linkedin' : 'photo', length: 20, hook: false, subtitles: true, sound: false, hour: ($('#m-time').value || '20:00').split(':')[0], caption: cap.value });
+    $('#m-score-n').textContent = r.score; $('#m-score-n').style.background = r.color;
+    $('#m-score-l').textContent = `Predicted: ${r.label} · ${r.low} to ${r.high} reach`;
+    $('#m-score-t').textContent = r.tips[0] || 'Looks great. Post it!';
+  }
+  cap.addEventListener('input', updCount); $('#chans').addEventListener('change', updCount);
+  cap.addEventListener('input', updScore); $('#chans').addEventListener('change', updScore); $('#m-time').addEventListener('input', updScore);
+  const ideas = ['Your employees are your biggest megaphone 📣 One share each a week can reach 10× more people than your company page.\n\n#EmployeeAdvocacy #B2BMarketing', 'We just shipped AI-suggested posts for every employee 🚀 Pick, tweak, share. Done in 30 seconds.\n\n#MarketBeam #ProductUpdate', 'Join our live webinar on Tuesday: how teams turn everyday sharing into pipeline 🌱 Link in comments.\n\n#SocialSelling #Webinar'];
+  let ii = 0; $('#m-ai').addEventListener('click', () => { cap.value = ideas[ii++ % ideas.length]; updCount(); setErr(''); cap.focus(); });
+  $('#drop').addEventListener('click', () => { $('#drop').innerHTML = '✅ team-photo.jpg added'; setPreviewImage('network', false); });
+  const setErr = m => { $('#m-cap-err').textContent = m; cap.setAttribute('aria-invalid', m ? 'true' : 'false'); };
+  /* ---------- Create with AI (demo: smart templates; the real app at /app/ uses Hugging Face) ---------- */
+  const setPreviewImage = (k, ai) => { const pi = $('.phone .pimg'); if (!k) { pi.className = 'pimg'; pi.innerHTML = '📷 Your photo here'; return; } pi.className = 'pimg has-art'; pi.innerHTML = art(k) + (ai ? '<span class="ai-badge">✨ AI image</span>' : ''); };
+  const setMode = (ai, focus = true) => {
+    $('#mode-ai').setAttribute('aria-selected', ai); $('#mode-write').setAttribute('aria-selected', !ai);
+    $('#mode-ai').tabIndex = ai ? 0 : -1; $('#mode-write').tabIndex = ai ? -1 : 0;
+    $('#m-ai-pane').hidden = !ai; $('#m-write-pane').hidden = ai;
+    if (focus) setTimeout(() => (ai ? $('#ai-topic') : cap).focus(), 30);
+  };
+  $('#mode-write').addEventListener('click', () => setMode(false));
+  $('#mode-ai').addEventListener('click', () => setMode(true));
+  $('.m-mode').addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); const ai = $('#mode-ai').getAttribute('aria-selected') !== 'true'; setMode(ai, false); (ai ? $('#mode-ai') : $('#mode-write')).focus(); } });
+
+  const GOALS = {
+    leads: { body: b => `Teams using ${b} get far more reach from the posts they already make, because their people share them too.`, cta: 'Want to see how it works? Book a 20-minute demo, link in the comments.', tags: ['#B2BMarketing', '#EmployeeAdvocacy'], emoji: '🚀', art: 'sprout' },
+    awareness: { body: b => `Most company posts reach only a small slice of followers. When the whole team shares, the same post travels much further.`, cta: 'Follow us for more ideas like this.', tags: ['#SocialMedia', '#MarketingTips'], emoji: '📣', art: 'mega' },
+    launch: { body: b => `It is live today for every ${b} customer. No setup needed.`, cta: 'Try it now and tell us what you think in the comments.', tags: ['#ProductUpdate', '#NewFeature'], emoji: '✨', art: 'mega' },
+    event: { body: b => `Join the ${b} team live for practical tips you can use the same day, plus open Q&A.`, cta: 'Save your seat, link in the comments.', tags: ['#Webinar', '#LiveEvent'], emoji: '🎙️', art: 'mic' },
+    hiring: { body: b => `${b} is growing, and we are looking for curious people who love helping customers win.`, cta: 'Know someone great? Tag them below or share our careers page.', tags: ['#Hiring', '#Careers'], emoji: '🌱', art: 'leaf' },
+  };
+  const HOOKS = {
+    pro: [t => `${t}: here is what it means for your team.`, t => `A quick update on ${t}.`],
+    friendly: [t => `Some good news to share: ${t}!`, t => `We have been excited about this one: ${t}.`],
+    bold: [t => `Stop doing social the hard way. ${t} is here.`, t => `Your competitors are not ready for ${t}. Are you?`],
+    story: [t => `Last month a customer asked us one simple question. The answer became ${t}.`, t => `It started with a sticky note on our wall: ${t}.`],
+  };
+  const BEST_TIME = { li: '09:00', x: '12:00', fb: '13:00', ig: '19:00', tt: '19:00', yt: '18:00', th: '12:00', pi: '20:00', gb: '10:00' };
+  const STOP = new Set('a an and the for of to in on our your with is are new we how why what from at by it this that post posts every all more get about just'.split(' '));
+  let aiSeed = 0, aiVersions = [];
+  const upper1 = t => t.charAt(0).toUpperCase() + t.slice(1);
+  function makeVersions(topic, goal, tone, useTags, useEmoji) {
+    const b = brands[bi], G = GOALS[goal], H = HOOKS[tone], t = topic.replace(/[.!?]+$/, '');
+    const topicTags = t.split(/\s+/).map(w => w.replace(/[^\p{L}\p{N}]/gu, '')).filter(w => w.length > 2 && !STOP.has(w.toLowerCase())).slice(0, 2).map(w => '#' + upper1(w));
+    const tags = useTags ? '\n\n' + [...new Set([...topicTags, ...G.tags, '#' + b.replace(/\s+/g, '')])].slice(0, 4).join(' ') : '';
+    const e = useEmoji ? ' ' + G.emoji : '';
+    const hook = H[aiSeed % H.length](upper1(t));
+    const v = [
+      { label: 'Full post', text: `${hook}${e}\n\n${G.body(b)}\n\n${G.cta}${tags}` },
+      { label: 'Question first', text: `What would change if ${/^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t} was part of every week?${e}\n\n${G.body(b)} ${G.cta}${tags}` },
+      { label: 'Short · fits X', text: `${upper1(t)}${e} ${G.cta}`.slice(0, 280 - (useTags ? 40 : 0)) + (useTags ? ' ' + [...G.tags, '#' + b.replace(/\s+/g, '')].slice(0, 2).join(' ') : '') },
+    ];
+    return v.map(x => ({ ...x, art: /holiday|christmas/i.test(t) ? 'tree' : G.art }));
+  }
+  function renderVersions() {
+    const ch = chosen(), L = Math.min(...ch.map(k => CH[k].limit), 63206), hour = ($('#m-time').value || '09:00').split(':')[0];
+    $('#ai-out').innerHTML = aiVersions.map((v, n) => {
+      const r = SNPredict.score({ format: ch.includes('li') ? 'linkedin' : ch.includes('ig') ? 'reel' : 'photo', length: 20, hook: true, subtitles: true, sound: false, hour, caption: v.text });
+      const tooLong = v.text.length > L;
+      return `<div class="ai-v" style="animation-delay:${n * 80}ms"><header>Version ${n + 1} · ${v.label}<span class="sc" style="background:${r.color}" title="Predicted score">${r.score}</span></header><p>${v.text.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</p>
+        <footer><button type="button" class="btn btn-main" data-use="${n}">Use this</button><small class="${tooLong ? 'warn' : ''}">${v.text.length} characters${tooLong ? ` · too long for ${ch.find(k => CH[k].limit < v.text.length) ? CH[ch.find(k => CH[k].limit < v.text.length)].name : 'a channel'}` : ''}</small></footer></div>`;
+    }).join('') + '<button type="button" class="ai-more" id="ai-again">↻ Try different versions</button>';
+    $$('[data-use]').forEach(btn => btn.addEventListener('click', () => useVersion(+btn.dataset.use)));
+    $('#ai-again').addEventListener('click', () => { aiSeed++; generate(); });
+  }
+  function useVersion(n) {
+    const v = aiVersions[n], ch = chosen();
+    cap.value = v.text; setErr('');
+    if ($('#ai-img').checked) { setPreviewImage(v.art, true); $('#drop').innerHTML = '✨ AI image added <span style="color:var(--blue);font-weight:600">· change</span>'; }
+    const best = BEST_TIME[ch[0]]; if (best) $('#m-time').value = best;
+    setMode(false); updCount(); updScore();
+    toast('AI post added. Edit anything before you schedule.');
+  }
+  function generate() {
+    const topic = $('#ai-topic').value.trim(), err = $('#ai-topic-err');
+    if (!topic) { err.textContent = 'Tell the AI what the post is about.'; $('#ai-topic').setAttribute('aria-invalid', 'true'); return $('#ai-topic').focus(); }
+    err.textContent = ''; $('#ai-topic').setAttribute('aria-invalid', 'false');
+    if (!chosen().length) return toast('Pick at least one channel');
+    aiVersions = makeVersions(topic, $('#ai-goal').value, $('#ai-tone').value, $('#ai-tags').checked, $('#ai-emoji').checked);
+    const go = $('#ai-go'); go.disabled = true; go.textContent = '✨ Writing…';
+    $('#ai-out').innerHTML = '<div class="ai-skel"></div><div class="ai-skel"></div><div class="ai-skel"></div>';
+    setTimeout(() => { go.disabled = false; go.textContent = '✨ Create 3 versions'; renderVersions(); }, reduce ? 0 : 900);
+  }
+  $('#ai-go').addEventListener('click', generate);
+  $('#ai-topic').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); generate(); } });
+  $('#chans').addEventListener('change', () => { if (aiVersions.length && !$('#m-ai-pane').hidden) renderVersions(); });
+
+  function openComposer(date, ai) {
+    lastFocus = document.activeElement;
+    $('#m-date').value = date || iso(new Date(today.getTime() + 864e5));
+    scrim.classList.add('open'); scrim.setAttribute('aria-hidden', 'false'); updCount(); updScore();
+    setMode(!!ai);
+  }
+  function closeComposer() { scrim.classList.remove('open'); scrim.setAttribute('aria-hidden', 'true'); setErr(''); if (lastFocus) lastFocus.focus(); }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-compose]'); if (b) openComposer(null, b.dataset.compose === 'ai'); });
+  $('#m-close').addEventListener('click', closeComposer);
+  scrim.addEventListener('click', e => { if (e.target === scrim) closeComposer(); });
+  document.addEventListener('keydown', e => {
+    if (!scrim.classList.contains('open')) return;
+    if (e.key === 'Escape') closeComposer();
+    if (e.key === 'Tab') { const f = $$('button,input,textarea,select', $('.modal')).filter(x => !x.disabled && x.offsetParent); const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+  });
+  $('#m-draft').addEventListener('click', () => { closeComposer(); toast('Draft saved'); });
+  $('#compose-form').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!chosen().length) return toast('Pick at least one channel');
+    if (!cap.value.trim()) { setMode(false, false); setErr('Write a caption, or use "Create with AI".'); return cap.focus(); }
+    if (cap.value.length > limit()) { setErr(`Too long for ${chosen().includes('x') ? 'X' : 'one channel'}. Shorten it to ${limit()} characters.`); return cap.focus(); }
+    const [Y, M, D] = $('#m-date').value.split('-').map(Number), key = Date.now();
+    posts.push({ key, d: D, t: $('#m-time').value || '20:00', ch: chosen(), cap: cap.value.split('\n')[0].slice(0, 60), date: new Date(Y, M - 1, D) });
+    calMonth = new Date(Y, M - 1, 1); renderCal(key); renderUpcoming();
+    const sp = $('#step-post'); if (sp) { sp.classList.add('done'); sp.querySelector('.tick').innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; }
+    cap.value = ''; aiVersions = []; $('#ai-out').innerHTML = ''; $('#ai-topic').value = ''; setPreviewImage(null); $('#drop').innerHTML = '📷 Add photo or video <span style="color:var(--blue);font-weight:600">· browse</span>'; closeComposer(); toast(`Post scheduled on ${chosen().length} channel${chosen().length > 1 ? 's' : ''}`);
+  });
+})();
+</script>
+</body>
+</html>
