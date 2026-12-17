@@ -1,9 +1,0 @@
-# Everything needed for the zero-setup local run (start.bat / start.sh). No database server, no Redis.
-Flask>=3.1,<4
-flask-cors>=6.0,<7
-SQLAlchemy>=2.0,<3
-PyJWT>=2.10,<3
-requests>=2.32,<3
-waitress>=3.0,<4
-celery>=5.5,<6
-redis>=5.0,<9
