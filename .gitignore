@@ -1,5 +1,26 @@
-# This repo publishes only the marketing website (website/).
-# Everything else in this folder stays local.
-/*
-!/.gitignore
-!/website/
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+*.sqlite3
+
+# Node / build output
+node_modules/
+dist/
+.vercel/
+
+# Logs / OS
+*.log
+.DS_Store
+Thumbs.db
+
+# The marketing website is not published from this repo
+/website/

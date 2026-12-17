@@ -1,0 +1,12 @@
+# Docker build context for wep--app/Dockerfile: only the web app and the website are needed.
+*
+!wep--app/frontend
+!wep--app/backend
+!wep--app/ai-service
+!website
+wep--app/frontend/node_modules
+wep--app/frontend/dist
+**/__pycache__
+**/.pytest_cache
+**/tests
+**/*.db

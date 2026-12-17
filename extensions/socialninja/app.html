@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SocialNinja</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+      <g class="tails"><path class="t1" d="M37 13c4-3 8-3 10-2"/><path class="t2" d="M38 17c4 0 7 1 9 3"/></g>
+      <circle cx="22" cy="25" r="19" fill="#fff"/>
+      <clipPath id="lgc"><circle cx="22" cy="25" r="19"/></clipPath>
+      <g clip-path="url(#lgc)"><rect x="0" y="9" width="44" height="3.4" fill="#FF4365"/><rect x="0" y="12.4" width="44" height="3.4" fill="#FFC53D"/><rect x="0" y="15.8" width="44" height="3.4" fill="#12C99B"/><rect x="0" y="19.2" width="44" height="3.4" fill="#3B5BFF"/></g>
+      <rect x="9" y="25" width="26" height="9.5" rx="4.75" fill="#17123A"/>
+      <g class="eyes"><ellipse cx="16.5" cy="29.7" rx="2.3" ry="2.3" fill="#fff"/><ellipse cx="27.5" cy="29.7" rx="2.3" ry="2.3" fill="#fff"/></g>
+    </svg>
+    <p class="brand">social <b class="shiny">ninja</b></p>
+    <span class="streak" id="streak" title="Days in a row you posted"></span>
+    <button type="button" class="icon" id="open-panel" title="Open in side panel" aria-label="Open in side panel"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16"/></svg></button>
+    <button type="button" class="icon" data-go="settings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
+  </header>
+  <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" data-go="saved" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved</button>
+    <button type="button" role="tab" data-go="compose" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Write</button>
+    <button type="button" role="tab" data-go="notes" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h4"/></svg>Notes<span class="dot" id="notes-dot" hidden></span></button>
+    <span class="tab-ind" aria-hidden="true"></span>
+    <button type="button" role="tab" data-go="drafts" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Drafts</button>
+  </nav>
+
+  <main>
+    <!-- SAVED -->
+    <section class="view" id="v-saved" role="tabpanel">
+      <div class="here" id="here">
+        <div class="here-t"><b id="here-title">This page</b><span id="here-site"></span></div>
+        <div class="here-b">
+          <button type="button" class="chip-btn" id="save-page">Save page</button>
+          <button type="button" class="chip-btn" id="note-page">Add note</button>
+          <button type="button" class="chip-btn" id="post-page">Share it</button>
+        </div>
+      </div>
+      <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" placeholder="Search everything you saved" aria-label="Search saved items"></div>
+      <div class="filters" id="filters" role="group" aria-label="Filter by type">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="text" aria-pressed="false">Text</button>
+        <button type="button" data-f="image" aria-pressed="false">Images</button>
+        <button type="button" data-f="link" aria-pressed="false">Links</button>
+        <button type="button" data-f="page" aria-pressed="false">Pages</button>
+        <button type="button" data-f="pinned" aria-pressed="false">Pinned</button>
+      </div>
+      <ul class="list" id="saved-list"></ul>
+      <div class="empty" id="saved-empty" hidden>
+        <p class="e-t">Nothing saved yet</p>
+        <p>Select text on any page and click <b>Save</b>, hover over an image and click <b>Save</b>, or right-click anything and choose <b>Save to SocialNinja</b>.</p>
+      </div>
+    </section>
+
+    <!-- COMPOSE -->
+    <section class="view" id="v-compose" role="tabpanel" hidden>
+      <div class="tools">
+        <select id="tpl" aria-label="Start from a template"><option value="">Templates</option></select>
+        <select id="tags" aria-label="Add a hashtag set"><option value="">Hashtags</option></select>
+        <button type="button" class="chip-btn" id="idea">Give me an idea</button>
+      </div>
+      <div class="ai" id="ai">
+        <div class="ai-top"><span class="ai-badge">AI</span><input id="ai-topic" placeholder="What should the post be about?" aria-label="Post topic for AI"><button type="button" class="btn ai-go" data-ai="write">Write</button></div>
+        <div class="ai-acts" id="ai-acts" role="group" aria-label="AI actions"></div>
+        <p class="ai-msg" id="ai-msg" role="status" hidden></p>
+      </div>
+      <div class="editor">
+        <textarea id="text" placeholder="What do you want to post?" aria-label="Post text"></textarea>
+        <div class="emojis" id="emojis" aria-label="Insert emoji"></div>
+      </div>
+      <div class="meters" id="meters" aria-live="polite"></div>
+      <div class="direct" id="direct">
+        <p class="label">Post directly</p>
+        <div class="acc-pick" id="acc-pick"></div>
+        <button type="button" class="btn go-post" id="post-now">Post now</button>
+        <ul class="results" id="results" aria-live="polite"></ul>
+        <p class="hint" id="direct-empty">Connect Bluesky, Mastodon, Telegram, Discord, or LinkedIn, Facebook, Instagram and X through a webhook, and post with one click. <button type="button" class="link" data-go="settings">Connect an account</button></p>
+      </div>
+      <p class="label">Or open the site to post</p>
+      <div class="share" id="share"></div>
+      <p class="hint" id="share-hint">Opens the site with your post filled in. For Instagram, your text is copied so you can paste it.</p>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="copy">Copy text</button>
+        <button type="button" class="btn ghost" id="clear">Clear</button>
+        <span class="sp"></span>
+        <button type="button" class="btn" id="save-draft">Save draft</button>
+      </div>
+      <details class="sched">
+        <summary>Schedule for later</summary>
+        <div class="sched-b"><input type="datetime-local" id="when" aria-label="Reminder time"><button type="button" class="btn" id="schedule">Schedule</button></div>
+        <label class="auto"><input type="checkbox" id="auto-post"> Post it automatically to the accounts ticked above (the browser needs to be open)</label>
+      </details>
+    </section>
+
+    <!-- NOTES -->
+    <section class="view" id="v-notes" role="tabpanel" hidden>
+      <form class="note-new" id="note-form">
+        <textarea id="note-text" placeholder="Note to remember for next time" aria-label="New note" rows="2"></textarea>
+        <div class="row">
+          <select id="note-scope" aria-label="Where this note shows"><option value="site">Show on this site</option><option value="global">General note</option></select>
+          <select id="note-when" aria-label="Reminder">
+            <option value="">No reminder</option><option value="60">In 1 hour</option><option value="tonight">Tonight, 8 pm</option><option value="tomorrow">Tomorrow, 9 am</option><option value="week">In 1 week</option>
+          </select>
+          <span class="sp"></span>
+          <button type="submit" class="btn">Add</button>
+        </div>
+      </form>
+      <div class="filters" id="note-filters" role="group" aria-label="Filter notes">
+        <button type="button" data-n="here" aria-pressed="true">This site</button>
+        <button type="button" data-n="all" aria-pressed="false">All notes</button>
+        <button type="button" data-n="done" aria-pressed="false">Done</button>
+      </div>
+      <ul class="list" id="note-list"></ul>
+      <div class="empty" id="note-empty" hidden><p class="e-t">No notes here</p><p>Notes you leave for a site pop up the next time you visit it. Press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> on any page to add one.</p></div>
+    </section>
+
+    <!-- DRAFTS -->
+    <section class="view" id="v-drafts" role="tabpanel" hidden>
+      <div class="stats" id="stats"></div>
+      <p class="label">Drafts</p>
+      <ul class="list" id="draft-list"></ul>
+      <div class="empty" id="draft-empty" hidden><p class="e-t">No drafts</p><p>Write a post and click <b>Save draft</b> to keep it for later.</p></div>
+      <p class="label">Posted</p>
+      <ul class="list" id="posted-list"></ul>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="v-settings" role="tabpanel" hidden>
+      <p class="label">On web pages</p>
+      <label class="sw"><input type="checkbox" data-s="bubble"><span>Show Save, Post and Note buttons when I select text</span></label>
+      <label class="sw"><input type="checkbox" data-s="imageSave"><span>Show a Save button on images</span></label>
+      <label class="sw"><input type="checkbox" data-s="siteReminder"><span>Show my notes when I come back to a site</span></label>
+      <p class="label">AI writer</p>
+      <div class="box">
+        <label class="fld">Claude API key<input type="password" id="ai-key" placeholder="sk-ant-..." autocomplete="off"></label>
+        <label class="fld">Model<select id="ai-model"></select></label>
+        <label class="fld">About your business and how you talk (optional)<textarea id="ai-voice" rows="3" placeholder="e.g. A home bakery in Pune. Warm, simple English, a bit of humour."></textarea></label>
+        <div class="actions"><button type="button" class="btn" id="ai-save">Save</button><button type="button" class="btn ghost" id="ai-test">Test it</button></div>
+        <p class="hint">Get a key at console.anthropic.com → API keys. You pay Anthropic per use; a post costs a fraction of a cent. The key stays in this browser and is only sent to Anthropic.</p>
+      </div>
+      <p class="label">Connected accounts</p>
+      <ul class="list small" id="acc-list"></ul>
+      <form class="box" id="acc-form">
+        <label class="fld">Add an account<select id="acc-net"></select></label>
+        <div id="acc-fields"></div>
+        <p class="hint" id="acc-help"></p>
+        <div class="actions"><button type="submit" class="btn">Connect</button></div>
+      </form>
+      <p class="label">Hashtag sets</p>
+      <ul class="list small" id="tagset-list"></ul>
+      <form class="mini" id="tagset-form"><input id="ts-name" placeholder="Name, e.g. Bakery" aria-label="Hashtag set name" required><input id="ts-tags" placeholder="#cake #bakery" aria-label="Hashtags" required><button class="btn" type="submit">Add</button></form>
+      <p class="label">Templates</p>
+      <ul class="list small" id="tpl-list"></ul>
+      <form class="mini col" id="tpl-form"><input id="tp-name" placeholder="Template name" aria-label="Template name" required><textarea id="tp-text" placeholder="Text. Use {curly words} as blanks to fill in." aria-label="Template text" rows="3" required></textarea><button class="btn" type="submit">Add template</button></form>
+      <p class="label">Keyboard shortcuts</p>
+      <ul class="keys">
+        <li><span>Open SocialNinja</span><kbd>Alt+Shift+K</kbd></li>
+        <li><span>Save selected text or the page</span><kbd>Alt+Shift+S</kbd></li>
+        <li><span>Add a note for this site</span><kbd>Alt+Shift+N</kbd></li>
+      </ul>
+      <p class="label">Your data</p>
+      <p class="hint">Everything stays in this browser. Nothing is sent anywhere.</p>
+      <div class="actions"><button type="button" class="btn ghost" id="export">Download backup</button><label class="btn ghost file">Restore backup<input type="file" id="import" accept="application/json"></label></div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="post.js"></script>
+<script src="ai.js"></script>
+<script src="app.js"></script>
+<script src="fx.js"></script>
+</body>
+</html>

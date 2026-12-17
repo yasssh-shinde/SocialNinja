@@ -1,0 +1,16 @@
+{
+  "name": "socialninja-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SocialNinja: marketing website + web app to plan, write, score and schedule social posts with Hugging Face AI.",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check public/app.js && node --check ../website/js/site.js"
+  }
+}

@@ -1,0 +1,14 @@
+# Main Heroku app (UI + API + background worker). The AI service is a second Heroku app: see README.
+setup:
+  addons:
+    - plan: heroku-postgresql
+    - plan: heroku-redis
+build:
+  docker:
+    web: Dockerfile
+    worker: Dockerfile
+run:
+  web: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 30
+  # -B runs Celery beat inside this worker: fine with exactly ONE worker dyno.
+  # Scaling workers? Drop -B and add a separate "beat" process instead.
+  worker: celery -A worker.celery worker -B --loglevel=INFO --concurrency=2 --schedule /tmp/celerybeat-schedule
