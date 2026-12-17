@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /api/
-Disallow: /app/
-
-Sitemap: https://socialninja.app/sitemap.xml
